@@ -23,6 +23,18 @@
     {
       "source": "/ct-demo/",
       "destination": "/ct-demo/index.html"
+    },
+    {
+      "source": "/rbac",
+      "destination": "/Assignment 08 - Backend/frontend/index.html"
+    },
+    {
+      "source": "/rbac/",
+      "destination": "/Assignment 08 - Backend/frontend/index.html"
+    },
+    {
+      "source": "/api/v1/(.*)",
+      "destination": "/api/rbac"
     }
   ]
 }

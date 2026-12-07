@@ -80,13 +80,16 @@ function sortItems(items, rules) {
 
 let storePromise = null;
 
+const deterministicId = (prefix, idx) =>
+  (prefix + String(idx + 1).padStart(4, "0")).slice(0, 24);
+
 async function getStore() {
   if (storePromise) return storePromise;
   storePromise = (async () => {
     const nowBase = Date.now() - 86400 * 1000;
     const permissions = PERMISSIONS.map((p) => ({ ...p }));
     const roles = ROLES.map((r, idx) => ({
-      id: newId(),
+      id: deterministicId("6717a1c2e4b0a1b2c3d4", idx),
       code: r.code,
       name: r.name,
       description: r.description ?? null,
@@ -102,7 +105,7 @@ async function getStore() {
       const u = USERS[i];
       const ts = new Date(userBase - i * 60000).toISOString();
       users.push({
-        id: newId(),
+        id: deterministicId("6717a1c2e4b0a1b2c3e5", i),
         email: u.email.trim().toLowerCase(),
         fullName: u.fullName.trim(),
         phone: u.phone ?? null,
@@ -127,7 +130,7 @@ function createMemoryApp() {
 
   const allowedOrigins = (
     process.env.CORS_ORIGINS ||
-    "https://mordekaiser.io.vn,http://127.0.0.1:5500,http://localhost:5500"
+    "https://mordekaiser-io-vn.vercel.app,https://mordekaiser.io.vn,http://127.0.0.1:5500,http://localhost:5500"
   )
     .split(",")
     .map((s) => s.trim())

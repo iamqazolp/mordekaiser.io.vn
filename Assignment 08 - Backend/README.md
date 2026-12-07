@@ -4,8 +4,8 @@
 
 - **Sinh viên**: Nguyễn Đăng Quân – MSSV: `20235406`
 - **Email**: `quan.nd235406@sis.hust.edu.vn`
-- **Demo Online**: [https://mordekaiser.io.vn/rbac](https://mordekaiser.io.vn/rbac)
-- **API Base (Online)**: `https://mordekaiser.io.vn/api/v1`
+- **Demo Online**: [https://mordekaiser-io-vn.vercel.app/rbac](https://mordekaiser-io-vn.vercel.app/rbac)
+- **API Base (Online)**: `https://mordekaiser-io-vn.vercel.app/api/v1`
 
 ## Cấu trúc thư mục
 
@@ -67,4 +67,4 @@ Backend lắng nghe tại `http://localhost:3001/api/v1`.
 Mở `Assignment 08 - Backend/frontend/index.html` bằng VS Code Live Server (`http://127.0.0.1:5500`) hoặc bất kỳ static HTTP server nào (không mở trực tiếp qua `file://`).
 
 ### 3. Kiểm thử Postman (T01–T24)
-Import file `postman/IT4409_RBAC_T01_T24.postman_collection.json` vào Postman, đặt biến `baseUrl` (`http://localhost:3001/api/v1` hoặc `https://mordekaiser.io.vn/api/v1`) và chạy Collection Runner.
+Import file `postman/IT4409_RBAC_T01_T24.postman_collection.json` vào Postman, đặt biến `baseUrl` (`http://localhost:3001/api/v1` hoặc `https://mordekaiser-io-vn.vercel.app/api/v1`) và chạy Collection Runner.

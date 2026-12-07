@@ -173,6 +173,38 @@ const USERS = [
     roles: ["member"],
     status: "locked",
   },
+  {
+    email: "gv.admin@sis.hust.edu.vn",
+    fullName: "Giảng viên Kiểm thử (Admin)",
+    phone: "+84900000001",
+    password: "GvAdmin@2026",
+    roles: ["super-admin"],
+    status: "active",
+  },
+  {
+    email: "gv.manager@sis.hust.edu.vn",
+    fullName: "Giảng viên Kiểm thử (Manager)",
+    phone: "+84900000002",
+    password: "GvManager@2026",
+    roles: ["user-manager"],
+    status: "active",
+  },
+  {
+    email: "gv.auditor@sis.hust.edu.vn",
+    fullName: "Giảng viên Kiểm thử (Auditor)",
+    phone: "+84900000003",
+    password: "GvAuditor@2026",
+    roles: ["auditor"],
+    status: "active",
+  },
+  {
+    email: "gv.member@sis.hust.edu.vn",
+    fullName: "Giảng viên Kiểm thử (Member)",
+    phone: "+84900000004",
+    password: "GvMember@2026",
+    roles: ["member"],
+    status: "active",
+  },
 ];
 
 async function seedDatabase() {

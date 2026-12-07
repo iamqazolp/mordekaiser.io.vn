@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quản lý Người dùng &amp; Phân quyền RBAC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
   <!-- React 18 CDN -->
   <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
@@ -11,189 +17,369 @@
   <!-- Axios CDN -->
   <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
   <style>
+    :root {
+      --bg-canvas: #f5f7fa;
+      --bg-surface: #ffffff;
+      --bg-raised: #eceff4;
+      --hairline: rgba(17, 24, 39, 0.08);
+      --hairline-strong: rgba(17, 24, 39, 0.16);
+      --text-primary: #111827;
+      --text-secondary: #4b5565;
+      --text-muted: #6b7487;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --positive: #15803d;
+      --positive-bg: #f0fdf4;
+      --negative: #b91c1c;
+      --negative-bg: #fef2f2;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: #f4f6f9;
-      color: #1e293b;
+      min-height: 100vh;
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
       line-height: 1.5;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
     }
-    .container {
-      max-width: 1120px;
-      margin: 24px auto;
-      padding: 24px;
-      background: #ffffff;
-      border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-    }
-    h1 { margin: 0 0 4px; font-size: 22px; color: #0f172a; }
-    h2 { margin: 0 0 12px; font-size: 18px; color: #0f172a; }
-    h3 { margin: 0 0 16px; font-size: 18px; color: #0f172a; }
 
-    .header {
+    .app-shell {
+      min-height: 100vh;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid #e2e8f0;
+      flex-direction: column;
     }
-    .muted { color: #64748b; font-size: 13px; }
+
+    /* Full-width top bar */
+    .topbar {
+      height: 56px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--hairline);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .topbar-inner {
+      max-width: 1360px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      min-width: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--text-primary);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      font-weight: 500;
+    }
 
     .tabs {
       display: flex;
-      gap: 6px;
-      border-bottom: 2px solid #e2e8f0;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      height: 56px;
     }
     .tabs button {
-      background: transparent;
+      height: 36px;
+      padding: 0 12px;
       border: none;
-      border-radius: 8px 8px 0 0;
-      padding: 10px 18px;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-secondary);
       font-size: 14px;
-      font-weight: 600;
-      color: #475569;
+      font-weight: 500;
       cursor: pointer;
+      transition: background 150ms var(--ease), color 150ms var(--ease);
     }
-    .tabs button:hover { background: #f1f5f9; }
+    .tabs button:hover {
+      background: var(--bg-raised);
+      color: var(--text-primary);
+    }
     .tabs button.active {
-      background: #16a34a;
-      color: #ffffff;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .user-meta {
+      text-align: right;
+      min-width: 0;
+    }
+    .user-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+    .user-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    /* Main workspace */
+    .workspace {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 24px;
+      flex: 1;
+    }
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .page-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+    .page-desc {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .surface {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
     }
 
     .toolbar {
       display: flex;
+      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      align-items: center;
-      margin-bottom: 14px;
+      padding: 16px;
+      border-bottom: 1px solid var(--hairline);
     }
-    .toolbar input {
+    .toolbar-search {
       flex: 1;
-      min-width: 220px;
+      min-width: 240px;
     }
     .toolbar select {
-      min-width: 150px;
+      width: auto;
+      min-width: 160px;
     }
 
     input, select, textarea {
       width: 100%;
-      padding: 9px 12px;
-      border: 1px solid #cbd5e1;
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--hairline-strong);
       border-radius: 8px;
-      font-size: 14px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
       font-family: inherit;
-      background: #ffffff;
-      color: #0f172a;
+      font-size: 14px;
+      transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
     }
-    .toolbar input, .toolbar select { width: auto; }
+    input::placeholder { color: var(--text-muted); }
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: #16a34a;
-      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
     }
 
     button {
-      padding: 8px 14px;
-      border: 1px solid #cbd5e1;
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--hairline-strong);
       border-radius: 8px;
-      background: #ffffff;
-      color: #1e293b;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 500;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: background 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
     }
     button:hover:not(:disabled) {
-      background: #f1f5f9;
-      border-color: #94a3b8;
+      background: var(--bg-raised);
+    }
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
     button.primary {
-      background: #16a34a;
-      border-color: #16a34a;
+      background: var(--text-primary);
+      border-color: var(--text-primary);
       color: #ffffff;
     }
     button.primary:hover:not(:disabled) {
-      background: #15803d;
-      border-color: #15803d;
+      background: #1f2937;
+      border-color: #1f2937;
     }
     button.danger {
-      background: #dc2626;
-      border-color: #dc2626;
-      color: #ffffff;
+      color: var(--negative);
+      border-color: rgba(185, 28, 28, 0.24);
+      background: var(--bg-surface);
     }
     button.danger:hover:not(:disabled) {
-      background: #b91c1c;
-      border-color: #b91c1c;
+      background: var(--negative-bg);
+      border-color: rgba(185, 28, 28, 0.4);
     }
     button:disabled {
-      opacity: 0.5;
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
     .table-wrap {
       width: 100%;
       overflow-x: auto;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 720px;
+      min-width: 780px;
     }
     th, td {
-      padding: 11px 12px;
+      padding: 12px 16px;
       text-align: left;
-      border-bottom: 1px solid #e2e8f0;
-      font-size: 14px;
+      border-bottom: 1px solid var(--hairline);
       vertical-align: middle;
     }
     th {
-      background: #f8fafc;
-      font-weight: 700;
-      color: #334155;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: #f9fafb;
       white-space: nowrap;
     }
+    td {
+      font-size: 14px;
+      color: var(--text-primary);
+    }
     tbody tr:last-child td { border-bottom: none; }
-    tbody tr:hover { background: #f8fafc; }
+    tbody tr:hover { background: #fafbfc; }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .cell-main { font-weight: 500; color: var(--text-primary); }
+    .cell-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .muted { color: var(--text-muted); font-size: 13px; }
 
     .actions-cell {
       display: flex;
+      align-items: center;
+      gap: 4px;
       flex-wrap: wrap;
-      gap: 6px;
     }
     .actions-cell button {
-      padding: 5px 10px;
+      height: 28px;
+      padding: 0 8px;
       font-size: 12px;
+      border-radius: 6px;
     }
 
-    .badge {
-      display: inline-block;
-      padding: 2px 9px;
+    /* Tags & signature status dot */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 8px;
       margin: 2px 4px 2px 0;
-      border-radius: 999px;
+      border-radius: 4px;
       font-size: 12px;
-      font-weight: 600;
-      background: #e0f2fe;
-      color: #0369a1;
+      font-weight: 500;
+      background: var(--bg-raised);
+      color: var(--text-primary);
+      border: 1px solid var(--hairline);
       white-space: nowrap;
     }
-    .badge.locked { background: #fee2e2; color: #b91c1c; }
-    .badge.active { background: #dcfce7; color: #15803d; }
-    .badge.system { background: #ffedd5; color: #c2410c; }
-    .badge.custom { background: #ede9fe; color: #6d28d9; }
-    .badge.perm {
-      background: #f1f5f9;
-      color: #334155;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 11px;
+    .tag.system {
+      background: #f8fafc;
+      color: var(--text-secondary);
     }
+    .tag.custom {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(29, 78, 216, 0.16);
+    }
+    .tag.perm {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      font-weight: 400;
+      background: #f8fafc;
+      color: var(--text-secondary);
+    }
+
+    .status-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .status-cell.active { color: var(--positive); }
+    .status-cell.active .status-dot { background: var(--positive); }
+    .status-cell.locked { color: var(--negative); }
+    .status-cell.locked .status-dot { background: var(--negative); }
 
     .pagination {
       display: flex;
@@ -201,47 +387,81 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 14px;
-      font-size: 14px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--hairline);
+      font-size: 13px;
+      color: var(--text-secondary);
     }
     .pagination-left, .pagination-right {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
     }
     .pagination select {
       width: auto;
-      padding: 6px 10px;
+      height: 32px;
+      padding: 0 8px;
+      font-size: 13px;
+    }
+    .pagination button {
+      height: 32px;
+      padding: 0 12px;
     }
 
-    .login {
-      max-width: 420px;
-      margin: 28px auto;
+    /* Login screen */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 24px;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      background: #ffffff;
     }
-    .login h1 { margin-bottom: 6px; }
-    .field { margin-bottom: 14px; }
+    .login {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    }
+    .login h1 {
+      margin: 12px 0 4px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .login .sub {
+      margin: 0 0 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .field { margin-bottom: 16px; }
     label {
       display: block;
-      font-weight: 600;
       font-size: 13px;
-      margin-bottom: 5px;
-      color: #334155;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
     }
     .error {
-      color: #dc2626;
+      color: var(--negative);
+      font-size: 12px;
+      margin: 4px 0 0;
+    }
+    .form-alert {
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--negative-bg);
+      border: 1px solid rgba(185, 28, 28, 0.2);
+      color: var(--negative);
       font-size: 13px;
-      margin: 5px 0 0;
+      margin-bottom: 16px;
     }
 
     .demo-accounts {
       margin-top: 20px;
-      padding-top: 14px;
-      border-top: 1px dashed #cbd5e1;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
     }
     .demo-grid {
       display: grid;
@@ -250,18 +470,21 @@
       margin-top: 8px;
     }
     .demo-btn {
-      text-align: left;
+      height: auto;
       padding: 8px 10px;
-      font-size: 12px;
-      background: #f8fafc;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      background: #f9fafb;
     }
-    .demo-btn strong { display: block; color: #0f172a; }
-    .demo-btn span { color: #64748b; font-weight: 400; }
+    .demo-btn strong { font-size: 12px; font-weight: 500; color: var(--text-primary); }
+    .demo-btn span { font-size: 11px; color: var(--text-muted); font-family: "IBM Plex Mono", monospace; }
 
+    /* Modals */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.48);
+      background: rgba(17, 24, 39, 0.42);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -269,127 +492,157 @@
       z-index: 1000;
     }
     .modal-content {
-      background: #ffffff;
+      background: var(--bg-surface);
       width: 460px;
       max-width: 100%;
       max-height: 90vh;
       overflow-y: auto;
+      border: 1px solid var(--hairline);
       border-radius: 12px;
-      padding: 22px;
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
     }
     .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
-    .modal-header h3 { margin: 0; }
+    .modal-header h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
     .modal-close {
-      padding: 4px 10px;
+      width: 32px;
+      height: 32px;
+      padding: 0;
       font-size: 14px;
     }
     .modal-actions {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
-      margin-top: 18px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
     }
 
     .check {
       display: flex;
       align-items: flex-start;
       gap: 8px;
-      font-weight: normal;
+      font-weight: 400;
       margin-top: 8px;
       cursor: pointer;
+      color: var(--text-primary);
     }
     .check input[type="checkbox"] {
-      width: auto;
-      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      height: 16px;
+      margin-top: 2px;
       flex-shrink: 0;
+      accent-color: var(--accent);
     }
     .perm-group {
-      margin-top: 10px;
-      padding: 10px 12px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      margin-top: 8px;
+      padding: 12px;
+      background: #f9fafb;
+      border: 1px solid var(--hairline);
       border-radius: 8px;
     }
     .perm-group-title {
       font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: #475569;
+      font-weight: 500;
+      color: var(--text-secondary);
       margin-bottom: 4px;
+      font-family: "IBM Plex Mono", monospace;
+    }
+    .code-text {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      background: var(--bg-raised);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--text-primary);
     }
 
-    .profile-card {
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 20px;
-      background: #f8fafc;
-    }
-    .profile-grid {
+    /* Profile */
+    .profile-layout {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
     }
-    .profile-item {
-      background: #ffffff;
-      padding: 12px 14px;
-      border-radius: 8px;
-      border: 1px solid #e2e8f0;
+    .profile-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
     }
-    .profile-label {
+    .profile-panel h2 {
+      margin: 0 0 16px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .kv-label {
       font-size: 12px;
-      color: #64748b;
+      color: var(--text-muted);
       margin-bottom: 4px;
     }
-    .profile-value {
+    .kv-val {
       font-size: 14px;
-      font-weight: 600;
-      color: #0f172a;
+      font-weight: 500;
+      color: var(--text-primary);
       word-break: break-word;
     }
 
+    /* Toast */
     .toast {
       position: fixed;
-      right: 16px;
-      bottom: 16px;
-      padding: 12px 18px;
+      right: 20px;
+      bottom: 20px;
+      padding: 12px 16px;
       border-radius: 8px;
       color: #ffffff;
       max-width: 380px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 500;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
       z-index: 2000;
     }
-    .toast.success { background: #15803d; }
-    .toast.error { background: #b91c1c; }
-
-    .code-text {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 13px;
-      background: #f1f5f9;
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
+    .toast.success { background: #14532d; }
+    .toast.error { background: #991b1b; }
 
     @media (max-width: 768px) {
-      .container {
-        margin: 8px;
-        padding: 14px;
+      .topbar { height: auto; }
+      .topbar-inner {
+        padding: 12px 16px;
+        flex-wrap: wrap;
+        gap: 12px;
       }
-      h1 { font-size: 18px; }
-      body { font-size: 13px; }
-      th, td { font-size: 13px; padding: 8px; }
+      .brand-group {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .tabs { height: auto; width: 100%; overflow-x: auto; }
+      .user-menu { width: 100%; justify-content: space-between; }
+      .user-meta { text-align: left; }
+      .user-sub { justify-content: flex-start; }
+      .workspace { padding: 16px; }
+      .toolbar { padding: 12px; }
+      .toolbar-search, .toolbar select { width: 100%; min-width: 0; }
       .modal-content { width: 95%; padding: 16px; }
-      button { min-width: 44px; min-height: 44px; }
-      .actions-cell button { min-width: 44px; min-height: 44px; }
-      .toolbar input, .toolbar select { width: 100%; }
+      button, .actions-cell button { min-width: 44px; min-height: 44px; }
+      .profile-layout { grid-template-columns: 1fr; }
+      .kv-grid { grid-template-columns: 1fr; }
       .demo-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -452,9 +705,10 @@
       }
     );
 
-    const can = (me, perm) => Boolean(me && Array.isArray(me.permissions) && me.permissions.includes(perm));
+    const can = (me, perm) =>
+      Boolean(me && Array.isArray(me.permissions) && me.permissions.includes(perm));
     const sameId = (a, b) => String(a) === String(b);
-    const formatDate = (iso) => (iso ? new Date(iso).toLocaleString("vi-VN") : "Chưa có");
+    const formatDate = (iso) => (iso ? new Date(iso).toLocaleString("vi-VN") : "Chưa đăng nhập");
 
     const EMAIL_RE = /^\S+@\S+\.\S+$/;
     const PHONE_RE = /^\+[1-9]\d{7,14}$/;
@@ -484,6 +738,7 @@
 
       return (
         <input
+          className="toolbar-search"
           type="search"
           placeholder={placeholder}
           value={input}
@@ -497,7 +752,7 @@
       return (
         <div className="pagination">
           <div className="pagination-left">
-            <span>Hiển thị:</span>
+            <span>Hiển thị</span>
             <select
               value={limit}
               onChange={(e) => onLimitChange(Number(e.target.value))}
@@ -507,7 +762,7 @@
               <option value={20}>20</option>
             </select>
             <span>
-              dòng/trang · Tổng <b>{meta.totalItems}</b>
+              dòng/trang · Tổng <span className="num">{meta.totalItems}</span>
             </span>
           </div>
           <div className="pagination-right">
@@ -517,8 +772,8 @@
             >
               Prev
             </button>
-            <span>
-              Trang <b>{meta.page}</b> / <b>{meta.totalPages}</b>
+            <span className="num">
+              Trang {meta.page}/{meta.totalPages}
             </span>
             <button
               disabled={meta.page >= meta.totalPages}
@@ -561,66 +816,73 @@
       };
 
       return (
-        <form className="login" onSubmit={handleSubmit}>
-          <h1>Đăng nhập hệ thống</h1>
-          <p className="muted" style={{ marginTop: 0, marginBottom: 16 }}>
-            Quản lý Người dùng &amp; Phân quyền RBAC
-          </p>
+        <div className="login-wrap">
+          <form className="login" onSubmit={handleSubmit}>
+            <div className="brand">
+              <span className="brand-mark">RB</span>
+              <span>IT4409 · RBAC Console</span>
+            </div>
+            <h1>Đăng nhập</h1>
+            <p className="sub">Quản lý người dùng và phân quyền theo vai trò</p>
 
-          <div className="field">
-            <label htmlFor="login-email">Email</label>
-            <input
-              id="login-email"
-              name="email"
-              type="email"
-              autoComplete="username"
-              placeholder="vd: quan.nd235406@sis.hust.edu.vn"
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-            />
-          </div>
+            {error && <div className="form-alert">{error}</div>}
 
-          <div className="field">
-            <label htmlFor="login-password">Mật khẩu</label>
-            <input
-              id="login-password"
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              placeholder="Nhập mật khẩu"
-              value={form.password}
-              onChange={(e) => setForm({ ...form, password: e.target.value })}
-            />
-          </div>
+            <div className="field">
+              <label htmlFor="login-email">Email</label>
+              <input
+                id="login-email"
+                name="email"
+                type="email"
+                autoComplete="username"
+                placeholder="quan.nd235406@sis.hust.edu.vn"
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+              />
+            </div>
 
-          {error && <p className="error">{error}</p>}
+            <div className="field">
+              <label htmlFor="login-password">Mật khẩu</label>
+              <input
+                id="login-password"
+                name="password"
+                type="password"
+                autoComplete="current-password"
+                placeholder="Nhập mật khẩu"
+                value={form.password}
+                onChange={(e) => setForm({ ...form, password: e.target.value })}
+              />
+            </div>
 
-          <div className="modal-actions">
-            <button className="primary" type="submit" disabled={loading} style={{ width: "100%" }}>
+            <button
+              className="primary"
+              type="submit"
+              disabled={loading}
+              style={{ width: "100%" }}
+            >
               {loading ? "Đang đăng nhập…" : "Đăng nhập"}
             </button>
-          </div>
 
-          <div className="demo-accounts">
-            <div className="muted">Tài khoản thử nhanh theo vai trò:</div>
-            <div className="demo-grid">
-              {DEMO_ACCOUNTS.map((acc) => (
-                <button
-                  key={acc.email}
-                  type="button"
-                  className="demo-btn"
-                  onClick={() => {
-                    setForm({ email: acc.email, password: acc.pass });
-                    setError("");
-                  }}
-                >
-                  <strong>{acc.label}</strong>
-                  <span>{acc.email.split("@")[0]}</span>
-                </button>
-              ))}
+            <div className="demo-accounts">
+              <div className="muted">Tài khoản thử theo vai trò</div>
+              <div className="demo-grid">
+                {DEMO_ACCOUNTS.map((acc) => (
+                  <button
+                    key={acc.email}
+                    type="button"
+                    className="demo-btn"
+                    onClick={() => {
+                      setForm({ email: acc.email, password: acc.pass });
+                      setError("");
+                    }}
+                  >
+                    <strong>{acc.label}</strong>
+                    <span>{acc.email.split("@")[0]}</span>
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
-        </form>
+          </form>
+        </div>
       );
     }
 
@@ -631,7 +893,7 @@
           <table>
             <thead>
               <tr>
-                <th>STT</th>
+                <th style={{ width: 64 }}>STT</th>
                 <th>Họ tên</th>
                 <th>Email</th>
                 <th>Vai trò</th>
@@ -642,8 +904,8 @@
             <tbody>
               {users.length === 0 ? (
                 <tr>
-                  <td colSpan="6" style={{ textAlign: "center", padding: "24px", color: "#64748b" }}>
-                    Không có dữ liệu người dùng
+                  <td colSpan="6" style={{ textAlign: "center", padding: 32, color: "var(--text-muted)" }}>
+                    Không có dữ liệu phù hợp
                   </td>
                 </tr>
               ) : (
@@ -651,26 +913,29 @@
                   const isSelf = sameId(u.id, me.id);
                   return (
                     <tr key={u.id}>
-                      <td>{offset + i + 1}</td>
+                      <td className="num">{offset + i + 1}</td>
                       <td>
-                        <b>{u.fullName}</b>
-                        {isSelf && <span className="muted"> (bạn)</span>}
-                        {u.phone && <div className="muted">{u.phone}</div>}
+                        <div className="cell-main">
+                          {u.fullName}
+                          {isSelf && <span className="muted"> (bạn)</span>}
+                        </div>
+                        {u.phone && <div className="cell-sub num">{u.phone}</div>}
                       </td>
                       <td>{u.email}</td>
                       <td>
                         {u.roles.length === 0 ? (
-                          <span className="muted">Chưa có</span>
+                          <span className="muted">Chưa gán</span>
                         ) : (
                           u.roles.map((r) => (
-                            <span key={r.id} className="badge">
+                            <span key={r.id} className="tag">
                               {r.name}
                             </span>
                           ))
                         )}
                       </td>
                       <td>
-                        <span className={`badge ${u.status}`}>
+                        <span className={`status-cell ${u.status}`}>
+                          <span className="status-dot" />
                           {u.status === "locked" ? "Đã khóa" : "Hoạt động"}
                         </span>
                       </td>
@@ -786,7 +1051,7 @@
           }
           notify(
             "success",
-            isNew ? "Tạo người dùng thành công." : "Cập nhật người dùng thành công."
+            isNew ? "Tạo người dùng thành công" : "Cập nhật người dùng thành công"
           );
           onSaved();
         } catch (err) {
@@ -819,7 +1084,7 @@
             <div className="modal-header">
               <h3>{isNew ? "Thêm người dùng" : "Cập nhật người dùng"}</h3>
               <button type="button" className="modal-close" onClick={onClose}>
-                X
+                ×
               </button>
             </div>
 
@@ -828,7 +1093,7 @@
               <input
                 type="email"
                 value={form.email}
-                placeholder="vd: an.nguyen@sis.hust.edu.vn"
+                placeholder="an.nguyen@sis.hust.edu.vn"
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
               />
               {errors.email && <p className="error">{errors.email}</p>}
@@ -839,7 +1104,7 @@
               <input
                 type="text"
                 value={form.fullName}
-                placeholder="Nhập họ và tên"
+                placeholder="Nguyễn Văn An"
                 onChange={(e) => setForm({ ...form, fullName: e.target.value })}
               />
               {errors.fullName && <p className="error">{errors.fullName}</p>}
@@ -850,7 +1115,7 @@
               <input
                 type="text"
                 value={form.phone}
-                placeholder="+84912345678 (không bắt buộc)"
+                placeholder="+84912345678"
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
               />
               {errors.phone && <p className="error">{errors.phone}</p>}
@@ -871,7 +1136,7 @@
 
             {isNew && can(me, "roles:assign") && roles.length > 0 && (
               <div className="field">
-                <label>Vai trò (bỏ trống để mặc định là Thành viên)</label>
+                <label>Vai trò (bỏ trống sẽ gán mặc định Thành viên)</label>
                 {roles.map((r) => {
                   const id = String(r.id);
                   const missing = (r.permissions || []).filter(
@@ -886,7 +1151,7 @@
                         onChange={() => toggleRole(id)}
                       />
                       <span>
-                        <b>{r.name}</b>{" "}
+                        <span className="cell-main">{r.name}</span>{" "}
                         <span className="muted">({r.code})</span>
                         {missing.length > 0 && (
                           <span className="muted"> — vượt quyền của bạn</span>
@@ -900,11 +1165,11 @@
             )}
 
             <div className="modal-actions">
-              <button className="primary" type="submit" disabled={saving}>
-                {saving ? "Đang lưu…" : "Lưu"}
-              </button>
               <button type="button" onClick={onClose}>
                 Hủy
+              </button>
+              <button className="primary" type="submit" disabled={saving}>
+                {saving ? "Đang lưu…" : "Lưu"}
               </button>
             </div>
           </form>
@@ -958,14 +1223,14 @@
           const messages = failed.map(({ r, op }) => {
             const roleName =
               roles.find((x) => sameId(x.id, op.id))?.name || op.id;
-            return `Không thể ${op.action} "${roleName}": ${r.reason?.message || "Lỗi không xác định"}`;
+            return `Không thể ${op.action} "${roleName}": ${r.reason?.message || "Lỗi"}`;
           });
           notify("error", messages.join(" "));
           if (failed.some(({ r }) => r.reason?.status === 403)) {
             try { await reloadMe(); } catch (_) {}
           }
         } else {
-          notify("success", `Đã cập nhật vai trò cho ${user.fullName}.`);
+          notify("success", `Đã cập nhật vai trò cho ${user.fullName}`);
         }
         onSaved();
       };
@@ -976,7 +1241,7 @@
             <div className="modal-header">
               <h3>Vai trò của {user.fullName}</h3>
               <button type="button" className="modal-close" onClick={onClose}>
-                X
+                ×
               </button>
             </div>
 
@@ -996,7 +1261,7 @@
                       onChange={() => toggle(id)}
                     />
                     <span>
-                      <b>{r.name}</b>{" "}
+                      <span className="cell-main">{r.name}</span>{" "}
                       <span className="muted">
                         ({r.code}, {(r.permissions || []).length} quyền)
                       </span>
@@ -1013,10 +1278,10 @@
             </div>
 
             <div className="modal-actions">
+              <button onClick={onClose}>Hủy</button>
               <button className="primary" onClick={handleSave} disabled={saving}>
                 {saving ? "Đang lưu…" : "Lưu"}
               </button>
-              <button onClick={onClose}>Hủy</button>
             </div>
           </div>
         </div>
@@ -1085,21 +1350,6 @@
         setPage(1);
       }, []);
 
-      const handleStatusChange = (value) => {
-        setStatus(value);
-        setPage(1);
-      };
-
-      const handleRoleFilterChange = (value) => {
-        setRoleId(value);
-        setPage(1);
-      };
-
-      const handleLimitChange = (value) => {
-        setLimit(value);
-        setPage(1);
-      };
-
       const toggleLock = async (user) => {
         const nextStatus = user.status === "locked" ? "active" : "locked";
         try {
@@ -1107,8 +1357,8 @@
           notify(
             "success",
             nextStatus === "locked"
-              ? `Đã khóa tài khoản "${user.fullName}".`
-              : `Đã mở khóa tài khoản "${user.fullName}".`
+              ? `Đã khóa tài khoản ${user.fullName}`
+              : `Đã mở khóa tài khoản ${user.fullName}`
           );
           await fetchUsers();
         } catch (err) {
@@ -1118,12 +1368,12 @@
       };
 
       const deleteUser = async (user) => {
-        if (!window.confirm(`Bạn có chắc muốn xóa người dùng "${user.fullName}"?`)) {
+        if (!window.confirm(`Xác nhận xóa người dùng "${user.fullName}"?`)) {
           return;
         }
         try {
           await api.delete(`/users/${user.id}`);
-          notify("success", `Đã xóa người dùng "${user.fullName}".`);
+          notify("success", `Đã xóa người dùng ${user.fullName}`);
           await fetchUsers();
         } catch (err) {
           await handleError(err);
@@ -1133,29 +1383,13 @@
 
       return (
         <div>
-          <div className="toolbar">
-            <SearchBar
-              placeholder="Tìm theo họ tên, email (tối thiểu 2 ký tự)…"
-              onSearch={handleSearch}
-            />
-            <select value={status} onChange={(e) => handleStatusChange(e.target.value)}>
-              <option value="">Tất cả trạng thái</option>
-              <option value="active">Hoạt động</option>
-              <option value="locked">Đã khóa</option>
-            </select>
-            {can(me, "roles:read") && (
-              <select
-                value={roleId}
-                onChange={(e) => handleRoleFilterChange(e.target.value)}
-              >
-                <option value="">Tất cả vai trò</option>
-                {roles.map((r) => (
-                  <option key={r.id} value={r.id}>
-                    {r.name}
-                  </option>
-                ))}
-              </select>
-            )}
+          <div className="page-head">
+            <div>
+              <h1 className="page-title">Người dùng</h1>
+              <p className="page-desc">
+                Danh sách tài khoản đang hoạt động và bị khóa trong hệ thống
+              </p>
+            </div>
             {can(me, "users:create") && (
               <button className="primary" onClick={() => setEditing(null)}>
                 + Thêm người dùng
@@ -1163,22 +1397,52 @@
             )}
           </div>
 
-          <UserTable
-            users={users}
-            me={me}
-            offset={(meta.page - 1) * meta.limit}
-            onEdit={setEditing}
-            onAssign={setAssigning}
-            onToggleLock={toggleLock}
-            onDelete={deleteUser}
-          />
+          <div className="surface">
+            <div className="toolbar">
+              <SearchBar
+                placeholder="Tìm theo họ tên hoặc email (tối thiểu 2 ký tự)"
+                onSearch={handleSearch}
+              />
+              <select
+                value={status}
+                onChange={(e) => { setStatus(e.target.value); setPage(1); }}
+              >
+                <option value="">Tất cả trạng thái</option>
+                <option value="active">Hoạt động</option>
+                <option value="locked">Đã khóa</option>
+              </select>
+              {can(me, "roles:read") && (
+                <select
+                  value={roleId}
+                  onChange={(e) => { setRoleId(e.target.value); setPage(1); }}
+                >
+                  <option value="">Tất cả vai trò</option>
+                  {roles.map((r) => (
+                    <option key={r.id} value={r.id}>
+                      {r.name}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </div>
 
-          <Pagination
-            meta={meta}
-            limit={limit}
-            onPageChange={setPage}
-            onLimitChange={handleLimitChange}
-          />
+            <UserTable
+              users={users}
+              me={me}
+              offset={(meta.page - 1) * meta.limit}
+              onEdit={setEditing}
+              onAssign={setAssigning}
+              onToggleLock={toggleLock}
+              onDelete={deleteUser}
+            />
+
+            <Pagination
+              meta={meta}
+              limit={limit}
+              onPageChange={setPage}
+              onLimitChange={(val) => { setLimit(val); setPage(1); }}
+            />
+          </div>
 
           {editing !== undefined && (
             <UserModal
@@ -1265,7 +1529,7 @@
               description: form.description.trim() || null,
               permissions: form.permissions,
             });
-            notify("success", "Tạo vai trò thành công.");
+            notify("success", "Tạo vai trò thành công");
           } else {
             const cleanName = form.name.trim();
             const cleanDesc = form.description.trim() || null;
@@ -1287,7 +1551,7 @@
                 permissions: form.permissions,
               });
             }
-            notify("success", "Cập nhật vai trò thành công.");
+            notify("success", "Cập nhật vai trò thành công");
           }
           await reloadMe();
           onSaved();
@@ -1319,9 +1583,9 @@
             onSubmit={handleSubmit}
           >
             <div className="modal-header">
-              <h3>{isNew ? "Thêm vai trò mới" : `Chỉnh sửa vai trò (${role.code})`}</h3>
+              <h3>{isNew ? "Thêm vai trò" : `Sửa vai trò (${role.code})`}</h3>
               <button type="button" className="modal-close" onClick={onClose}>
-                X
+                ×
               </button>
             </div>
 
@@ -1331,7 +1595,7 @@
                 <input
                   type="text"
                   value={form.code}
-                  placeholder="vd: tro-giang"
+                  placeholder="tro-giang"
                   onChange={(e) => setForm({ ...form, code: e.target.value })}
                 />
                 {errors.code && <p className="error">{errors.code}</p>}
@@ -1343,7 +1607,7 @@
               <input
                 type="text"
                 value={form.name}
-                placeholder="vd: Trợ giảng"
+                placeholder="Trợ giảng"
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
               />
               {errors.name && <p className="error">{errors.name}</p>}
@@ -1354,7 +1618,7 @@
               <input
                 type="text"
                 value={form.description}
-                placeholder="Mô tả ngắn gọn về vai trò"
+                placeholder="Mô tả ngắn về phạm vi vai trò"
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
               />
               {errors.description && <p className="error">{errors.description}</p>}
@@ -1369,7 +1633,7 @@
               </label>
 
               {catalog.length === 0 ? (
-                <p className="muted">Không có danh mục quyền để hiển thị.</p>
+                <p className="muted">Không có danh mục quyền</p>
               ) : (
                 Object.entries(groups).map(([resource, list]) => (
                   <div key={resource} className="perm-group">
@@ -1402,11 +1666,11 @@
             </div>
 
             <div className="modal-actions">
-              <button className="primary" type="submit" disabled={saving}>
-                {saving ? "Đang lưu…" : "Lưu"}
-              </button>
               <button type="button" onClick={onClose}>
                 Hủy
+              </button>
+              <button className="primary" type="submit" disabled={saving}>
+                {saving ? "Đang lưu…" : "Lưu"}
               </button>
             </div>
           </form>
@@ -1454,10 +1718,10 @@
       }, [fetchRolesAndPerms]);
 
       const deleteRole = async (role) => {
-        if (!window.confirm(`Bạn có chắc muốn xóa vai trò "${role.name}"?`)) return;
+        if (!window.confirm(`Xác nhận xóa vai trò "${role.name}"?`)) return;
         try {
           await api.delete(`/roles/${role.id}`);
-          notify("success", `Đã xóa vai trò "${role.name}".`);
+          notify("success", `Đã xóa vai trò ${role.name}`);
           await fetchRolesAndPerms();
         } catch (err) {
           await handleError(err);
@@ -1467,11 +1731,13 @@
 
       return (
         <div>
-          <div className="toolbar">
-            <SearchBar
-              placeholder="Tìm vai trò theo tên hoặc mã (tối thiểu 2 ký tự)…"
-              onSearch={setSearch}
-            />
+          <div className="page-head">
+            <div>
+              <h1 className="page-title">Vai trò &amp; Phân quyền</h1>
+              <p className="page-desc">
+                Quản lý danh mục vai trò hệ thống, vai trò tùy chỉnh và bộ quyền tương ứng
+              </p>
+            </div>
             {can(me, "roles:create") && (
               <button className="primary" onClick={() => setEditing(null)}>
                 + Thêm vai trò
@@ -1479,71 +1745,80 @@
             )}
           </div>
 
-          <div className="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Mã</th>
-                  <th>Tên vai trò</th>
-                  <th>Quyền</th>
-                  <th>Người dùng</th>
-                  <th>Loại</th>
-                  <th>Thao tác</th>
-                </tr>
-              </thead>
-              <tbody>
-                {roles.length === 0 ? (
+          <div className="surface">
+            <div className="toolbar">
+              <SearchBar
+                placeholder="Tìm vai trò theo tên hoặc mã (tối thiểu 2 ký tự)"
+                onSearch={setSearch}
+              />
+            </div>
+
+            <div className="table-wrap">
+              <table>
+                <thead>
                   <tr>
-                    <td colSpan="6" style={{ textAlign: "center", padding: "24px", color: "#64748b" }}>
-                      Không có vai trò nào
-                    </td>
+                    <th>Mã</th>
+                    <th>Tên vai trò</th>
+                    <th>Quyền</th>
+                    <th style={{ width: 96 }}>Số quyền</th>
+                    <th style={{ width: 112 }}>Người dùng</th>
+                    <th style={{ width: 108 }}>Loại</th>
+                    <th>Thao tác</th>
                   </tr>
-                ) : (
-                  roles.map((r) => (
-                    <tr key={r.id}>
-                      <td>
-                        <span className="code-text">{r.code}</span>
-                      </td>
-                      <td>
-                        <b>{r.name}</b>
-                        {r.description && <div className="muted">{r.description}</div>}
-                      </td>
-                      <td>
-                        {(r.permissions || []).length === 0 ? (
-                          <span className="muted">Không có quyền quản trị</span>
-                        ) : (
-                          r.permissions.map((p) => (
-                            <span key={p} className="badge perm">
-                              {p}
-                            </span>
-                          ))
-                        )}
-                      </td>
-                      <td>
-                        <b>{r.userCount}</b>
-                      </td>
-                      <td>
-                        <span className={`badge ${r.isSystem ? "system" : "custom"}`}>
-                          {r.isSystem ? "Hệ thống" : "Tùy chỉnh"}
-                        </span>
-                      </td>
-                      <td>
-                        <div className="actions-cell">
-                          {can(me, "roles:update") && (
-                            <button onClick={() => setEditing(r)}>Sửa</button>
-                          )}
-                          {can(me, "roles:delete") && !r.isSystem && (
-                            <button className="danger" onClick={() => deleteRole(r)}>
-                              Xóa
-                            </button>
-                          )}
-                        </div>
+                </thead>
+                <tbody>
+                  {roles.length === 0 ? (
+                    <tr>
+                      <td colSpan="7" style={{ textAlign: "center", padding: 32, color: "var(--text-muted)" }}>
+                        Không có vai trò phù hợp
                       </td>
                     </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
+                  ) : (
+                    roles.map((r) => (
+                      <tr key={r.id}>
+                        <td>
+                          <span className="code-text">{r.code}</span>
+                        </td>
+                        <td>
+                          <div className="cell-main">{r.name}</div>
+                          {r.description && <div className="cell-sub">{r.description}</div>}
+                        </td>
+                        <td>
+                          {(r.permissions || []).length === 0 ? (
+                            <span className="muted">Không có quyền quản trị</span>
+                          ) : (
+                            r.permissions.map((p) => (
+                              <span key={p} className="tag perm">
+                                {p}
+                              </span>
+                            ))
+                          )}
+                        </td>
+                        <td className="num">{(r.permissions || []).length}</td>
+                        <td className="num">{r.userCount}</td>
+                        <td>
+                          <span className={`tag ${r.isSystem ? "system" : "custom"}`}>
+                            {r.isSystem ? "Hệ thống" : "Tùy chỉnh"}
+                          </span>
+                        </td>
+                        <td>
+                          <div className="actions-cell">
+                            {can(me, "roles:update") && (
+                              <button onClick={() => setEditing(r)}>Sửa</button>
+                            )}
+                            {can(me, "roles:delete") && !r.isSystem && (
+                              <button className="danger" onClick={() => deleteRole(r)}>
+                                Xóa
+                              </button>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
           </div>
 
           {editing !== undefined && (
@@ -1567,70 +1842,86 @@
     // ======================== MyProfile ========================
     function MyProfile({ me }) {
       return (
-        <div className="profile-card">
-          <h2>Hồ sơ cá nhân</h2>
-          <div className="profile-grid">
-            <div className="profile-item">
-              <div className="profile-label">Họ và tên</div>
-              <div className="profile-value">{me.fullName}</div>
+        <div>
+          <div className="page-head">
+            <div>
+              <h1 className="page-title">Hồ sơ của tôi</h1>
+              <p className="page-desc">
+                Thông tin tài khoản và danh sách quyền hiệu lực được tra từ CSDL
+              </p>
             </div>
-            <div className="profile-item">
-              <div className="profile-label">Email</div>
-              <div className="profile-value">{me.email}</div>
-            </div>
-            <div className="profile-item">
-              <div className="profile-label">Số điện thoại</div>
-              <div className="profile-value">{me.phone || "Chưa cập nhật"}</div>
-            </div>
-            <div className="profile-item">
-              <div className="profile-label">Trạng thái</div>
-              <div className="profile-value">
-                <span className={`badge ${me.status}`}>
-                  {me.status === "locked" ? "Đã khóa" : "Hoạt động"}
-                </span>
+          </div>
+
+          <div className="profile-layout">
+            <div className="profile-panel">
+              <h2>Thông tin cá nhân</h2>
+              <div className="kv-grid">
+                <div>
+                  <div className="kv-label">Họ và tên</div>
+                  <div className="kv-val">{me.fullName}</div>
+                </div>
+                <div>
+                  <div className="kv-label">Email</div>
+                  <div className="kv-val">{me.email}</div>
+                </div>
+                <div>
+                  <div className="kv-label">Số điện thoại</div>
+                  <div className="kv-val num">{me.phone || "Chưa cập nhật"}</div>
+                </div>
+                <div>
+                  <div className="kv-label">Trạng thái</div>
+                  <div className="kv-val">
+                    <span className={`status-cell ${me.status}`}>
+                      <span className="status-dot" />
+                      {me.status === "locked" ? "Đã khóa" : "Hoạt động"}
+                    </span>
+                  </div>
+                </div>
+                <div>
+                  <div className="kv-label">Đăng nhập gần nhất</div>
+                  <div className="kv-val num">{formatDate(me.lastLoginAt)}</div>
+                </div>
+                <div>
+                  <div className="kv-label">Ngày tạo tài khoản</div>
+                  <div className="kv-val num">{formatDate(me.createdAt)}</div>
+                </div>
               </div>
             </div>
-            <div className="profile-item">
-              <div className="profile-label">Đăng nhập gần nhất</div>
-              <div className="profile-value">{formatDate(me.lastLoginAt)}</div>
-            </div>
-            <div className="profile-item">
-              <div className="profile-label">Ngày tạo tài khoản</div>
-              <div className="profile-value">{formatDate(me.createdAt)}</div>
-            </div>
-          </div>
 
-          <div className="profile-item" style={{ marginBottom: 14 }}>
-            <div className="profile-label">Vai trò được gán</div>
-            <div>
-              {(me.roles || []).length === 0 ? (
-                <span className="muted">Chưa có vai trò</span>
-              ) : (
-                me.roles.map((r) => (
-                  <span key={r.id} className="badge">
-                    {r.name} ({r.code})
-                  </span>
-                ))
-              )}
-            </div>
-          </div>
-
-          <div className="profile-item">
-            <div className="profile-label">
-              Quyền hiệu lực ({(me.permissions || []).length})
-            </div>
-            <div>
-              {(me.permissions || []).length === 0 ? (
-                <span className="muted">
-                  Tài khoản thành viên không có quyền quản trị hệ thống.
-                </span>
-              ) : (
-                me.permissions.map((p) => (
-                  <span key={p} className="badge perm">
-                    {p}
-                  </span>
-                ))
-              )}
+            <div className="profile-panel">
+              <h2>Vai trò &amp; Quyền hiệu lực</h2>
+              <div className="field">
+                <div className="kv-label">Vai trò được gán</div>
+                <div>
+                  {(me.roles || []).length === 0 ? (
+                    <span className="muted">Chưa gán vai trò</span>
+                  ) : (
+                    me.roles.map((r) => (
+                      <span key={r.id} className="tag">
+                        {r.name} ({r.code})
+                      </span>
+                    ))
+                  )}
+                </div>
+              </div>
+              <div>
+                <div className="kv-label">
+                  Quyền hiệu lực (<span className="num">{(me.permissions || []).length}</span>)
+                </div>
+                <div>
+                  {(me.permissions || []).length === 0 ? (
+                    <span className="muted">
+                      Danh sách quyền hiệu lực trống
+                    </span>
+                  ) : (
+                    me.permissions.map((p) => (
+                      <span key={p} className="tag perm">
+                        {p}
+                      </span>
+                    ))
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1690,11 +1981,10 @@
         setToken(null);
         setMe(null);
         setTab("users");
-        notify("success", "Đã đăng xuất.");
       };
 
       if (checking) {
-        return <div className="container">Đang tải thông tin phiên đăng nhập…</div>;
+        return <div className="workspace">Đang kiểm tra phiên đăng nhập…</div>;
       }
 
       const tabs = [
@@ -1706,45 +1996,57 @@
       const currentTab = tabs.some((t) => t.key === tab) ? tab : tabs[0]?.key;
 
       return (
-        <div className="container">
+        <div className="app-shell">
           {!me ? (
             <LoginPage onLoggedIn={handleLoggedIn} />
           ) : (
             <>
-              <div className="header">
-                <div>
-                  <h1>Quản lý Người dùng &amp; Phân quyền</h1>
-                  <div className="muted">
-                    {me.fullName} ({me.email}) ·{" "}
-                    {me.roles.map((r) => (
-                      <span key={r.id} className="badge">
-                        {r.name}
-                      </span>
-                    ))}
+              <header className="topbar">
+                <div className="topbar-inner">
+                  <div className="brand-group">
+                    <div className="brand">
+                      <span className="brand-mark">RB</span>
+                      <span>Quản lý Người dùng &amp; Phân quyền</span>
+                    </div>
+                    <nav className="tabs">
+                      {tabs.map((t) => (
+                        <button
+                          key={t.key}
+                          className={currentTab === t.key ? "active" : ""}
+                          onClick={() => setTab(t.key)}
+                        >
+                          {t.label}
+                        </button>
+                      ))}
+                    </nav>
+                  </div>
+
+                  <div className="user-menu">
+                    <div className="user-meta">
+                      <div className="user-name">{me.fullName}</div>
+                      <div className="user-sub">
+                        <span>{me.email}</span>
+                        {me.roles.map((r) => (
+                          <span key={r.id} className="tag" style={{ margin: 0, height: 20, fontSize: 11 }}>
+                            {r.name}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                    <button onClick={logout}>Đăng xuất</button>
                   </div>
                 </div>
-                <button onClick={logout}>Đăng xuất</button>
-              </div>
+              </header>
 
-              <div className="tabs">
-                {tabs.map((t) => (
-                  <button
-                    key={t.key}
-                    className={currentTab === t.key ? "active" : ""}
-                    onClick={() => setTab(t.key)}
-                  >
-                    {t.label}
-                  </button>
-                ))}
-              </div>
-
-              {currentTab === "users" && (
-                <UsersPage me={me} notify={notify} reloadMe={loadMe} />
-              )}
-              {currentTab === "roles" && (
-                <RolesPage me={me} notify={notify} reloadMe={loadMe} />
-              )}
-              {currentTab === "me" && <MyProfile me={me} />}
+              <main className="workspace">
+                {currentTab === "users" && (
+                  <UsersPage me={me} notify={notify} reloadMe={loadMe} />
+                )}
+                {currentTab === "roles" && (
+                  <RolesPage me={me} notify={notify} reloadMe={loadMe} />
+                )}
+                {currentTab === "me" && <MyProfile me={me} />}
+              </main>
             </>
           )}
 

@@ -245,14 +245,11 @@
 
     .nav-tabs {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
       margin-bottom: 24px;
     }
-    @media (max-width: 1100px) {
-      .nav-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-    @media (max-width: 640px) {
+    @media (max-width: 960px) {
       .nav-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     .nav-tab {
@@ -689,6 +686,131 @@
       overflow-x: auto;
       max-height: 490px;
     }
+
+    /* =========================================================================
+       TAB 7 & 8: DEPLOY E2E & QA / FINAL REPORT
+       ========================================================================= */
+    .phase-rail {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 960px) {
+      .phase-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .phase-chip {
+      text-align: left;
+      padding: 11px 12px;
+      border: 1.5px solid var(--rule);
+      border-radius: 4px;
+      background: var(--paper2);
+      cursor: pointer;
+      transition: all 0.16s var(--ease);
+    }
+    .phase-chip:hover { border-color: var(--ink); background: var(--card); }
+    .phase-chip.active {
+      background: var(--card);
+      border-color: var(--ink);
+      border-bottom: 3px solid var(--accent);
+    }
+    .phase-chip.done {
+      border-color: var(--real);
+      background: var(--real-t);
+    }
+    .phase-chip small {
+      display: block;
+      font: 700 10px/1 var(--mono);
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .phase-chip.active small { color: var(--accent); }
+    .phase-chip.done small { color: var(--real); }
+    .phase-chip b { font-size: 13px; color: var(--ink); display: block; line-height: 1.25; }
+
+    .tc-pill-group {
+      display: inline-flex;
+      border: 1px solid var(--ink);
+      border-radius: 3px;
+      overflow: hidden;
+      background: var(--card);
+    }
+    .tc-pill {
+      border: none;
+      background: transparent;
+      padding: 4px 8px;
+      font: 700 10.5px/1 var(--mono);
+      cursor: pointer;
+      color: var(--muted);
+      transition: background 0.14s;
+    }
+    .tc-pill + .tc-pill { border-left: 1px solid var(--rule); }
+    .tc-pill:hover { background: var(--paper2); color: var(--ink); }
+    .tc-pill.active-pending { background: var(--paper2); color: var(--ink); }
+    .tc-pill.active-pass { background: var(--real); color: var(--card); }
+    .tc-pill.active-fail { background: var(--accent); color: var(--card); }
+
+    .tc-input {
+      width: 100%;
+      min-width: 140px;
+      padding: 6px 8px;
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      background: var(--paper);
+      font: 500 12px/1.3 var(--mono);
+      color: var(--ink);
+    }
+    .tc-input:focus { outline: none; border-color: var(--ink); background: var(--card); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .kpi-box {
+      padding: 12px 14px;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      background: var(--paper);
+    }
+    .kpi-box label {
+      display: block;
+      font: 700 10.5px/1.2 var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .kpi-box input {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      background: var(--card);
+      font: 700 15px/1.2 var(--mono);
+      color: var(--ink);
+    }
+    .kpi-status {
+      margin-top: 6px;
+      font: 700 11px/1.2 var(--mono);
+    }
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 74px 115px 1fr;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--rule);
+      font-size: 13px;
+      align-items: baseline;
+    }
+    .timeline-row:last-child { border-bottom: none; }
+    .timeline-row .t-time { font: 700 11.5px/1 var(--mono); color: var(--accent); }
+    .timeline-row .t-role { font: 600 11px/1.2 var(--mono); color: var(--link); }
   </style>
 </head>
 <body>
@@ -721,7 +843,7 @@
     <div class="section-header-line">
       <span class="case">BTL MÔN IOT &amp; ỨNG DỤNG</span>
       <span class="line"></span>
-      <span class="kick">SỔ TAY THI CÔNG PHẦN CỨNG · VER 2.0</span>
+      <span class="kick">SỔ TAY THI CÔNG · FULL-STACK &amp; BÁO CÁO · VER 3.0</span>
     </div>
 
     <!-- NAVIGATION TABS -->
@@ -749,6 +871,14 @@
       <button class="nav-tab" onclick="switchTab('code', this)">
         <small>06 · Bring-up</small>
         <span>💻 Code test mạch nhanh</span>
+      </button>
+      <button class="nav-tab" onclick="switchTab('deploy', this)">
+        <small>07 · Deploy E2E</small>
+        <span>🚀 Chạy hệ thống Full-Stack</span>
+      </button>
+      <button class="nav-tab" onclick="switchTab('report', this)">
+        <small>08 · QA &amp; Report</small>
+        <span>📊 Nghiệm thu &amp; Báo cáo</span>
       </button>
     </nav>
 
@@ -1249,6 +1379,181 @@ void loop() {
         </div>
       </div>
     </section>
+
+    <!-- =======================================================================
+         TAB 7: END-TO-END FULL-STACK DEPLOYMENT ROADMAP
+         ======================================================================= -->
+    <section id="tab-deploy" class="tab-panel">
+      <div class="card" style="margin-bottom: 20px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:14px;">
+          <div>
+            <div class="card-kicker">End-to-End Integration · Sau khi Test Phần Cứng Thành Công</div>
+            <h2 class="card-serif-title">Lộ trình chạy <em>Full-Stack</em> từ ESP32-S3 đến Web &amp; Telegram</h2>
+            <p style="font-size:13.5px; color:var(--ink2); margin-top:6px; max-width:780px;">
+              Khi 2 sketch <code>test_node1_seat_zone.ino</code> và <code>test_node2_gate_rfid.ino</code> đã đọc đúng cảm biến &amp; RFID, đi lần lượt qua <strong>5 chặng bên dưới</strong> để dựng Docker (Mosquitto + PostgreSQL + Redis), nạp Firmware MQTT chính, ghép Backend/Web App và chốt chế độ Demo nhanh.
+            </p>
+          </div>
+          <span class="tag tag-ok" id="deployProgressTag">0 / 0 MỤC HOÀN TẤT</span>
+        </div>
+      </div>
+
+      <!-- 5-Phase Interactive Selector -->
+      <div class="phase-rail" id="deployPhaseRail"></div>
+
+      <!-- Active Phase Content (Checklist + Copyable Commands/Configs) -->
+      <div class="grid-2" id="deployPhaseBody"></div>
+
+      <!-- Quick Server Simulation Cheat Sheet -->
+      <div class="card" style="margin-top: 20px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px;">
+          <div>
+            <div class="card-kicker">MQTT Smoke Test · Kiểm tra 2 chiều trước khi ghép Backend</div>
+            <h3 style="font-family:var(--serif); font-size:23px; font-weight:400;">Bộ lệnh <code>mosquitto_sub</code> / <code>mosquitto_pub</code> giả lập Server</h3>
+          </div>
+          <button class="btn btn-accent" onclick="copyCode('codeMqttCli', this)">📋 Copy lệnh test</button>
+        </div>
+        <pre class="ink-code"><code id="codeMqttCli"># 1. Nghe toàn bộ bản tin từ 2 ESP32-S3 (state, env, swipe, LWT status)
+mosquitto_sub -h localhost -p 1883 -u seat_node_01 -P seat_secret -t "lib/#" -v
+
+# 2. Giả lập Server đổi LED bàn A2-T05-S01 sang VÀNG (Đã đặt chỗ - RESERVED)
+mosquitto_pub -h localhost -p 1883 -u seat_node_01 -P seat_secret \
+  -t "lib/A2/T05/S01/cmd" -m '{"led":"YELLOW"}'
+
+# 3. Giả lập Server đổi LED sang CAM NHẤP NHÁY (Tạm vắng - AWAY) hoặc ĐỎ (OCCUPIED)
+mosquitto_pub -h localhost -p 1883 -u seat_node_01 -P seat_secret \
+  -t "lib/A2/T05/S01/cmd" -m '{"led":"ORANGE_BLINK"}'
+
+# 4. Giả lập Server phản hồi quẹt thẻ về Gate Node #2 (bật LED xanh + bíp + hiện OLED)
+mosquitto_pub -h localhost -p 1883 -u gate_node_01 -P gate_secret \
+  -t "lib/gate/G01/resp" -m '{"granted":true,"free_seats":14,"message":"Chao mung ban!"}'</code></pre>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 8: ACCEPTANCE TESTING (TC01-TC10) & FINAL REPORT GUIDE
+         ======================================================================= -->
+    <section id="tab-report" class="tab-panel">
+      <!-- Top Summary + Stamp + Export -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px;">
+          <div>
+            <div class="card-kicker">Acceptance Bench &amp; Final Report · Mục 9 &amp; Bảng 2.2 Đề cương</div>
+            <h2 class="card-serif-title">Nghiệm thu <em>TC01–TC10</em> &amp; Khung Báo cáo cuối kỳ</h2>
+            <p style="font-size:13.5px; color:var(--ink2); margin-top:6px; max-width:720px;">
+              Bấm chọn trạng thái <strong>PASS / FAIL</strong> và nhập số liệu đo thực tế ngay trong bảng. Khi hoàn tất, nhấn <strong>Copy bảng Markdown</strong> để dán thẳng vào Chương Thực nghiệm của báo cáo.
+            </p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px;">
+            <div id="qaVerdictStamp" class="verdict-stamp" style="color:var(--amber); font-size:14px;">ĐANG TEST 0/10</div>
+            <button class="btn btn-accent" onclick="copyTcMarkdown(this)">📋 Copy bảng TC (Markdown)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TC01 - TC10 Interactive Acceptance Table -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div>
+            <div class="card-kicker">Bảng kiểm thử tích hợp · Lưu tự động vào trình duyệt</div>
+            <h3 style="font-family:var(--serif); font-size:24px; font-weight:400;">10 Kịch bản nghiệm thu bắt buộc (TC01 – TC10)</h3>
+          </div>
+          <span class="tag tag-ink" id="tcSummaryTag">PASS: 0 · FAIL: 0 · CHƯA TEST: 10</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:62px;">Mã</th>
+                <th style="width:185px;">Kịch bản</th>
+                <th>Thao tác thực hiện trên sa bàn</th>
+                <th style="width:240px;">Tiêu chí đạt (Mục 9)</th>
+                <th style="width:175px;">Số liệu đo / Ghi chú</th>
+                <th style="width:142px;">Kết quả</th>
+              </tr>
+            </thead>
+            <tbody id="tcTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- KPI Calculator for TC10 & Table 2.2 -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-kicker">Chỉ tiêu phi chức năng · Bảng 2.2 &amp; Kịch bản TC10</div>
+        <h3 style="font-family:var(--serif); font-size:23px; font-weight:400; margin-bottom:12px;">Máy chấm nhanh số liệu đo thực nghiệm</h3>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <label>Độ chính xác TC10 (lần đúng / 100)</label>
+            <input type="number" id="kpiCorrect" min="0" max="100" value="97" oninput="updateKpiCalc()" />
+            <div class="kpi-status" id="kpiCorrectStatus"></div>
+          </div>
+          <div class="kpi-box">
+            <label>Báo nhầm vắng khi ngồi yên (%)</label>
+            <input type="number" id="kpiFalseAway" min="0" max="100" step="0.5" value="1.0" oninput="updateKpiCalc()" />
+            <div class="kpi-status" id="kpiFalseAwayStatus"></div>
+          </div>
+          <div class="kpi-box">
+            <label>Độ trễ trung vị sau ổn định (giây)</label>
+            <input type="number" id="kpiLatency" min="0" max="15" step="0.1" value="1.4" oninput="updateKpiCalc()" />
+            <div class="kpi-status" id="kpiLatencyStatus"></div>
+          </div>
+          <div class="kpi-box">
+            <label>Uptime chạy thử nghiệm (%)</label>
+            <input type="number" id="kpiUptime" min="0" max="100" step="0.1" value="99.4" oninput="updateKpiCalc()" />
+            <div class="kpi-status" id="kpiUptimeStatus"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final Report Structure + 7-Minute Demo Script -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-kicker">Checklist Báo cáo cuối kỳ · Chuẩn ĐHBK Hà Nội</div>
+          <h3 style="font-family:var(--serif); font-size:23px; font-weight:400; margin-bottom:12px;">Khung nội dung &amp; Minh chứng cần đưa vào Báo cáo</h3>
+          <div id="reportChecklistBox"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-kicker">Kịch bản bảo vệ · Phối hợp 4 thành viên</div>
+          <h3 style="font-family:var(--serif); font-size:23px; font-weight:400; margin-bottom:10px;">Timeline Demo trực tiếp 7 phút trước GVHD</h3>
+          <div class="note-box warn" style="margin-bottom:12px;">
+            <b class="title">Mẹo tránh chờ 15–20 phút lúc bảo vệ</b>
+            Bật biến môi trường <code>DEMO_FAST_MODE=true</code> trên Backend trước buổi chấm: rút ngắn hẹn giờ <code>No-show: 15p → 20s</code>, <code>Vắng: 5p → 10s</code>, <code>Giải phóng: 20p → 20s</code>, <code>Ồn: 3p → 10s</code>. Nhớ nói rõ với giảng viên là đang dùng chế độ rút ngắn thời gian để demo.
+          </div>
+          <div>
+            <div class="timeline-row">
+              <span class="t-time">0:00–1:00</span>
+              <span class="t-role">Hardware</span>
+              <span>Giới thiệu sa bàn 1 bàn 2 chỗ + 1 cổng RFID; chỉ vị trí Radar LD2410C (cách nhau ≥ 60 cm, gate 0,75 m), FSR402 dưới đệm, cụm SHT31/BH1750/INMP441 và 2 mạch ESP32-S3.</span>
+            </div>
+            <div class="timeline-row">
+              <span class="t-time">1:00–2:15</span>
+              <span class="t-role">Frontend</span>
+              <span>Mở Web App đặt chỗ <code>A2-T05-S01</code> → LED chuyển <strong>Vàng</strong> ngay. Quét QR khi chưa ngồi → bị chặn (<strong>TC05</strong>). Ngồi vào ghế rồi quét QR → xác thực kép thành công, LED chuyển <strong>Đỏ</strong>.</span>
+            </div>
+            <div class="timeline-row">
+              <span class="t-time">2:15–3:45</span>
+              <span class="t-role">Firmware</span>
+              <span>Đứng dậy nhưng <strong>để balo lên ghế S01</strong> (<strong>TC02</strong>): chứng minh FSR=1 nhưng Radar=0 → sau bộ đếm, LED nhấp nháy <strong>Cam</strong>, Telegram gửi nhắc, rồi tự giải phóng + Dashboard báo <em>"Còn đồ"</em>.</span>
+            </div>
+            <div class="timeline-row">
+              <span class="t-time">3:45–4:45</span>
+              <span class="t-role">Backend</span>
+              <span>Quẹt thẻ RFID tại Gate Node #2 chiều <code>IN</code> (OLED hiện lời chào + số chỗ trống), sau đó bấm nút <code>IN/OUT</code> sang <code>OUT</code> và quẹt lại → phiên ngồi kết thúc trong ≤ 2 giây (<strong>TC07</strong>).</span>
+            </div>
+            <div class="timeline-row">
+              <span class="t-time">4:45–5:45</span>
+              <span class="t-role">Firmware/BE</span>
+              <span>Phát nhạc/nói lớn gần INMP441 &gt; 55 dB → Telegram + Web hiện cảnh báo <em>"Giữ trật tự"</em> (<strong>TC09</strong>). Rút Wi-Fi/hotspot để show LED tự chạy cục bộ + Dashboard báo <code>offline</code> qua LWT (<strong>TC08</strong>).</span>
+            </div>
+            <div class="timeline-row">
+              <span class="t-time">5:45–7:00</span>
+              <span class="t-role">Cả nhóm</span>
+              <span>Show bảng kết quả đo <strong>TC01–TC10</strong>, biểu đồ thống kê giờ cao điểm / xuất CSV trên Dashboard Thủ thư, kết thúc &amp; trả lời Q&amp;A.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script>
@@ -1545,11 +1850,237 @@ void loop() {
       { id: 13, name: "Sa bàn bàn ghế (Gỗ/Mica), Hộp nhựa, Tem QR", qty: "1 bộ", volt: "—", vClass: "tag-ok", node: "Cơ khí", note: "In 2 tem QR có HMAC cho A2-T05-S01 & S02" }
     ];
 
+    const DEPLOY_PHASES = [
+      {
+        id: "infra",
+        tag: "CHẶNG A · DOCKER",
+        short: "Mosquitto + DB + Redis",
+        title: "Chặng A: Dựng hạ tầng Docker (MQTT Broker, PostgreSQL 16, Redis 7)",
+        subtitle: "Chạy toàn bộ dịch vụ nền chỉ bằng 1 file docker-compose.yml trên laptop hoặc VPS",
+        tipTitle: "Lưu ý mạng Wi-Fi 2.4 GHz & Firewall",
+        tip: "ESP32-S3 chỉ bắt Wi-Fi 2.4 GHz và cần gọi tới IP LAN của máy chạy Docker (ví dụ 192.168.1.100). Mở port TCP 1883 trên Windows Firewall / macOS nếu ESP32 báo rc=-2 khi kết nối MQTT.",
+        items: [
+          "Cài Docker Desktop và MQTT Explorer (để soi trực tiếp toàn bộ bản tin lib/# theo thời gian thực).",
+          "Tạo thư mục infra/ kèm 2 file docker-compose.yml và mosquitto/config/mosquitto.conf như bên cạnh.",
+          "Tạo tài khoản MQTT cho 2 node bằng mosquitto_passwd (seat_node_01, gate_node_01) rồi chạy docker compose up -d.",
+          "Kiểm tra docker ps thấy 3 container (mosquitto, postgres, redis) đều ở trạng thái Up/Healthy.",
+          "Lấy IP LAN của máy tính (ipconfig trên Windows / ipconfig getifaddr en0 trên Mac) để nạp vào ESP32-S3."
+        ],
+        codeTitle: "infra/docker-compose.yml & mosquitto.conf",
+        code: `# === File 1: infra/docker-compose.yml ===
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    ports: ["1883:1883", "9001:9001"]
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: smart_library
+      POSTGRES_USER: lib_admin
+      POSTGRES_PASSWORD: lib_password
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports: ["6379:6379"]
+
+volumes:
+  pgdata:
+
+# === File 2: infra/mosquitto/config/mosquitto.conf ===
+listener 1883 0.0.0.0
+allow_anonymous false
+password_file /mosquitto/config/passwd
+persistence true
+persistence_location /mosquitto/data/
+
+# === Lệnh tạo user & khởi chạy ===
+# docker run --rm -v "$PWD/mosquitto/config:/mosquitto/config" eclipse-mosquitto:2 \\
+#   mosquitto_passwd -b -c /mosquitto/config/passwd seat_node_01 seat_secret
+# docker run --rm -v "$PWD/mosquitto/config:/mosquitto/config" eclipse-mosquitto:2 \\
+#   mosquitto_passwd -b /mosquitto/config/passwd gate_node_01 gate_secret
+# docker compose up -d`
+      },
+      {
+        id: "firmware",
+        tag: "CHẶNG B · FIRMWARE",
+        short: "Nạp code MQTT 2 Node",
+        title: "Chặng B: Chuyển từ Code Test sang Firmware MQTT chính",
+        subtitle: "Nạp 2 sketch chính đã có sẵn trong thư mục firmware/ của project",
+        tipTitle: "Thử ngay không cần chờ Backend!",
+        tip: "Ngay khi 2 mạch nối vào Mosquitto, bạn mở MQTT Explorer sẽ thấy JSON bắn lên. Dùng bộ lệnh mosquitto_pub phía dưới để tự bắn lệnh đổi màu LED và chữ OLED kiểm chứng truyền thông 2 chiều trước.",
+        items: [
+          "Mở firmware/node1_seat_zone_mqtt/node1_seat_zone_mqtt.ino → sửa WIFI_SSID, WIFI_PASS, MQTT_HOST (IP LAN) rồi nạp vào ESP32-S3 #1.",
+          "Mở firmware/node2_gate_rfid_mqtt/node2_gate_rfid_mqtt.ino → sửa Wi-Fi, MQTT_HOST và kiểm tra BUZZER_ACTIVE_LOW (true/false) rồi nạp vào ESP32-S3 #2.",
+          "Kiểm tra MQTT Explorer nhận được lib/dev/esp32s3-t05/status = online và lib/A2/T05/S01/state mỗi 30 giây (hoặc sau 10s ngồi yên).",
+          "Thử đặt balo lên ghế S01 (không người ngồi): sau 10 giây, kiểm tra JSON gửi state = \"ABSENT_ITEM\" (fsr=1, radar=0).",
+          "Quẹt thẻ trên Gate Node #2: kiểm tra topic lib/gate/G01/swipe nhận đúng card_uid và direction (IN/OUT khi bấm nút GPIO 4)."
+        ],
+        codeTitle: "Bản tin chuẩn 2 ESP32-S3 bắn lên MQTT Broker",
+        code: `// 1. Node #1 -> lib/A2/T05/S01/state (QoS 1, chống dội 10s)
+{
+  "ts": 1791273600,
+  "state": "PRESENT",        // PRESENT | ABSENT_ITEM | PRESENT_LOW | ABSENT
+  "fsr": 1, "radar": 1,
+  "dist_cm": 48, "move_e": 32, "still_e": 61, "rssi": -58
+}
+
+// 2. Node #1 -> lib/A2/env (mỗi 60 giây)
+{ "ts": 1791273600, "temp": 26.4, "hum": 62.1, "lux": 410, "noise_db": 46.2 }
+
+// 3. Node #2 -> lib/gate/G01/swipe (QoS 1)
+{ "ts": 1791273612, "card_uid": "A4F2190C", "direction": "IN" }
+
+// 4. LWT tự động khi Node mất điện/rớt Wi-Fi -> lib/dev/esp32s3-t05/status
+{ "status": "offline" }`
+      },
+      {
+        id: "backend",
+        tag: "CHẶNG C · BACKEND",
+        short: "Node.js + Seat Engine",
+        title: "Chặng C: Dựng Backend (Express + MQTT.js + Socket.IO + BullMQ)",
+        subtitle: "Thực thi Máy trạng thái 5 bước (Mục 4.2), Khóa giao dịch đặt chỗ & Hẹn giờ tự động",
+        tipTitle: "3 điểm ăn điểm tuyệt đối khi chấm Backend",
+        tip: "(1) Khóa hàng SELECT ... FOR UPDATE khi đặt chỗ để pass TC06 (2 người bấm đặt cùng 1 giây); (2) Ký mã QR bằng HMAC-SHA256 + xác thực kép cảm biến 60s để pass TC05; (3) Có biến DEMO_FAST_MODE=true để rút ngắn timer 15p/20p xuống 15s/20s khi demo.",
+        items: [
+          "Khởi tạo bảng PostgreSQL theo Bảng 5.1–5.5 (users, zones, seats, devices, reservations, seat_sessions, violations, gate_logs, env_readings, settings) + seed 2 ghế A2-T05-S01, A2-T05-S02 và 2 thẻ RFID thật của nhóm.",
+          "Kết nối MQTT.js subscribe lib/+/+/+/state, lib/+/env, lib/gate/+/swipe, lib/dev/+/status.",
+          "Viết Seat Engine + BullMQ jobs: 15p không check-in → hủy + vi phạm NO_SHOW; 5p vắng → AWAY + LED cam nhấp nháy; 20p (30p giờ trưa) → giải phóng + OVERTIME_AWAY; độ ồn > 55 dB trong 3p → cảnh báo.",
+          "Viết REST API (/auth, /seats, /reservations với transaction lock, /checkin xác minh HMAC + đợi PRESENT 60s, /sessions/break, /sessions/checkout) và đẩy realtime qua Socket.IO.",
+          "Khi nhận lib/gate/G01/swipe chiều OUT: tìm phiên đang mở của card_uid → kết thúc phiên ngay (end_reason='GATE_OUT'), đổi LED ghế sang GREEN và publish lib/gate/G01/resp trong ≤ 1.5s."
+        ],
+        codeTitle: "SQL cốt lõi (PostgreSQL 16) + cấu hình DEMO_FAST_MODE",
+        code: `-- Khởi tạo nhanh bảng lõi cho 2 chỗ demo (Mục 5 Đề cương)
+CREATE TABLE users (
+  user_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  student_code VARCHAR(20) UNIQUE NOT NULL,
+  full_name VARCHAR(100) NOT NULL,
+  card_uid VARCHAR(32) UNIQUE,
+  telegram_chat_id BIGINT,
+  role VARCHAR(20) DEFAULT 'STUDENT',
+  banned_until TIMESTAMP
+);
+
+CREATE TABLE seats (
+  seat_id VARCHAR(20) PRIMARY KEY, -- 'A2-T05-S01', 'A2-T05-S02'
+  zone_id INT NOT NULL,
+  device_id VARCHAR(30) NOT NULL,
+  sensor_index SMALLINT NOT NULL,
+  state VARCHAR(15) DEFAULT 'FREE' -- FREE|RESERVED|OCCUPIED|AWAY|DISABLED
+);
+
+-- Khóa giao dịch chống đặt trùng (TC06):
+-- BEGIN;
+-- SELECT state FROM seats WHERE seat_id = $1 FOR UPDATE;
+-- -- Chỉ tạo reservation nếu state = 'FREE'
+-- COMMIT;
+
+// Biến môi trường .env hỗ trợ demo nhanh trước GVHD:
+DEMO_FAST_MODE=true   # true: No-show=20s, Away=10s, Release=20s, Noise=10s`
+      },
+      {
+        id: "frontend",
+        tag: "CHẶNG D · WEB & BOT",
+        short: "PWA + Dashboard + Bot",
+        title: "Chặng D: Web App Sinh viên (PWA), Dashboard Thủ thư & Telegram Bot",
+        subtitle: "Giao diện trực quan cập nhật qua WebSocket và thông báo đẩy tự động",
+        tipTitle: "In sẵn 2 mã QR có chữ ký HMAC dán lên mép bàn",
+        tip: "Mỗi mã QR chứa JSON hoặc URL dạng ?seat_id=A2-T05-S01&sig=<HMAC_SHA256>. Dùng thư viện html5-qrcode trên điện thoại quét trực tiếp (lưu ý: camera điện thoại yêu cầu HTTPS hoặc localhost — dùng Cloudflare Tunnel / ngrok miễn phí khi demo qua 4G/Wi-Fi!).",
+        items: [
+          "Web App Sinh viên (React + Vite): Sơ đồ chỗ realtime theo màu trạng thái, thao tác Đặt chỗ ≤ 3 bước, quét QR check-in (html5-qrcode), nút Tạm rời (tối đa 2 lần) & Trả chỗ.",
+          "Dashboard Thủ thư / Admin: Sơ đồ + cảnh báo nổi bật khi ghế ở trạng thái ABSENT_ITEM ('Còn đồ cần thu dọn'), biểu tượng 'Giữ trật tự' khi ồn > 55 dB, trạng thái Online/Offline (LWT) + RSSI.",
+          "Trang Thống kê & Quản trị: Biểu đồ tỷ lệ lấp đầy / độ ồn (Chart.js), form chỉnh tham số quy định, xem/xóa vi phạm và nút xuất báo cáo CSV.",
+          "Tạo Telegram Bot qua @BotFather, lấy BOT_TOKEN & chat_id của tài khoản demo; test bắn thông báo nhắc check-in, tạm vắng, giải phóng chỗ và cảnh báo ồn.",
+          "In 2 tem mã QR (A2-T05-S01, A2-T05-S02) + 1 bảng chú thích 5 màu LED dán ngay trên sa bàn."
+        ],
+        codeTitle: "Test nhanh Telegram Bot API & tạo link HTTPS cho Camera QR",
+        code: `# 1. Test gửi cảnh báo Telegram Bot ngay từ terminal
+curl -s -X POST "https://api.telegram.org/bot<YOUR_BOT_TOKEN>/sendMessage" \\
+  -H "Content-Type: application/json" \\
+  -d '{"chat_id":"<YOUR_CHAT_ID>","text":"⚠️ Ban da roi cho A2-T05-S01, cho se duoc giai phong sau 20 phut."}'
+
+# 2. Mở đường hầm HTTPS miễn phí để điện thoại bật Camera quét QR (html5-qrcode)
+npx cloudflared tunnel --url http://localhost:5173
+
+# 3. Chuỗi mẫu lưu trong mã QR bàn A2-T05-S01:
+# {"seat_id":"A2-T05-S01","sig":"9f84c2e1...hmac_sha256"}`
+      },
+      {
+        id: "burnin",
+        tag: "CHẶNG E · THỰC NGHIỆM",
+        short: "Hiệu chỉnh & Đo số liệu",
+        title: "Chặng E: Lắp sa bàn hoàn chỉnh, Hiệu chỉnh cảm biến & Chạy đo TC01–TC10",
+        subtitle: "Chốt ngưỡng thực tế và thu thập số liệu sạch để viết Chương Thực nghiệm trong Báo cáo",
+        tipTitle: "Chạy đủ 100 mẫu cho TC10 & quay video dự phòng",
+        tip: "Luôn quay sẵn 1 video demo full luồng (chất lượng rõ nét, có quay sát LED/OLED/Dashboard/Telegram) trước buổi bảo vệ phòng trường hợp Wi-Fi phòng học chập chờn!",
+        items: [
+          "Cố định 2 radar LD2410C dưới gầm bàn cách nhau ≥ 60 cm (có tấm chắn nếu bàn nhỏ hơn), kiểm tra người ngồi cách 1 m (TC03) không kích hoạt radar.",
+          "Hiệu chỉnh FSR_THRESHOLD thực tế trên 2 ghế (đo lúc không đồ, lúc đặt balo 1–2 kg, lúc người ngồi thật) để tránh báo sai.",
+          "Ghi log thời điểm ngồi xuống / đứng dậy lặp lại 100 lần (hoặc script + log timestamp server) để tính độ chính xác ≥ 95% và độ trễ trung vị ≤ 2 s (TC10).",
+          "Chạy thử hệ thống liên tục (burn-in) theo dõi uptime, RSSI và tỷ lệ mất gói MQTT (chụp màn hình Grafana/Dashboard/log lưu minh chứng).",
+          "Chuyển sang Tab 08 (Nghiệm thu & Báo cáo) để chấm điểm toàn bộ TC01–TC10 và xuất bảng kết quả vào báo cáo Word."
+        ],
+        codeTitle: "Script Python nhỏ tự động test TC06 (2 người đặt trùng cùng 1 giây)",
+        code: `# Lưu thành test_tc06_concurrent.py và chạy: python3 test_tc06_concurrent.py
+import concurrent.futures, requests
+
+URL = "http://localhost:3000/api/reservations"
+TOKENS = ["Bearer <TOKEN_SV_1>", "Bearer <TOKEN_SV_2>"]
+
+def book(token):
+    r = requests.post(URL, json={"seat_id": "A2-T05-S01", "start_in_min": 5},
+                      headers={"Authorization": token}, timeout=5)
+    return r.status_code, r.text
+
+with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
+    results = list(ex.map(book, TOKENS))
+for i, (code, body) in enumerate(results, 1):
+    print(f"User {i}: HTTP {code} -> {body}")
+# Kỳ vọng TC06: Đúng 1 user nhận 201 Created, user còn lại nhận 409 Conflict!`
+      }
+    ];
+
+    const TEST_CASES = [
+      { id: "TC01", name: "Ngồi yên đọc sách", action: "Ngồi yên tại ghế S01 trong 30 phút (ít cử động, gõ phím nhẹ).", expected: "Giữ nguyên OCCUPIED suốt phiên, không báo AWAY sai (tỷ lệ báo nhầm ≤ 2%).", placeholder: "VD: 30/30p ổn định, 0 lần báo nhầm" },
+      { id: "TC02", name: "Giữ chỗ bằng đồ vật", action: "Đặt balo lên đệm ghế S01 rồi rời khỏi bàn.", expected: "Sau 5p chuyển AWAY (ABSENT_ITEM), sau 20p giải phóng, Dashboard báo 'Còn đồ'.", placeholder: "VD: Đúng 5p AWAY, 20p FREE + cảnh báo" },
+      { id: "TC03", name: "Người bàn bên cạnh", action: "Người khác ngồi cách mép ghế S01 khoảng 1 m, ghế S01 để trống.", expected: "Ghế S01 giữ FREE (radar giới hạn gate 0,75 m không nhận nhầm).", placeholder: "VD: dist=105cm > 75cm, giữ FREE" },
+      { id: "TC04", name: "No-show (Đặt không đến)", action: "Đặt chỗ S01 trên Web App nhưng không tới quét QR.", expected: "Sau 15p tự hủy, LED vàng → xanh, ghi 1 vi phạm NO_SHOW, gửi Telegram.", placeholder: "VD: Tự hủy sau 15p, +1 vi phạm" },
+      { id: "TC05", name: "Check-in từ xa", action: "Chụp ảnh mã QR bàn S01 rồi quét từ xa khi không ngồi vào ghế.", expected: "Backend từ chối sau 60s do cảm biến không báo PRESENT.", placeholder: "VD: Bị chặn HTTP 400 (không có người)" },
+      { id: "TC06", name: "Đặt trùng đồng thời", action: "Chạy script 2 tài khoản cùng gửi đặt ghế S01 trong 1 giây.", expected: "Đúng 1 tài khoản 201 Created, tài khoản còn lại bị từ chối 409 Conflict.", placeholder: "VD: 1 thành công / 1 báo đã có người đặt" },
+      { id: "TC07", name: "Quẹt thẻ ra cổng", action: "Đang có phiên ngồi ở S01; bấm nút IN/OUT sang OUT và quẹt thẻ tại Gate Node.", expected: "Phiên kết thúc ngay (GATE_OUT), ghế về FREE & LED xanh trong ≤ 2 s.", placeholder: "VD: Kết thúc sau 1.1s, LED về Xanh" },
+      { id: "TC08", name: "Mất kết nối mạng", action: "Tắt Wi-Fi 10 phút khi có người ngồi, sau đó bật lại.", expected: "LED chạy cục bộ (Đỏ/Xanh); Dashboard báo offline (LWT); gửi bù khi có mạng.", placeholder: "VD: LWT báo sau 15s, LED vẫn đổi đúng" },
+      { id: "TC09", name: "Cảnh báo ồn", action: "Phát âm thanh > 65 dB gần micro INMP441 liên tục 3 phút.", expected: "Thủ thư nhận cảnh báo Telegram, Web hiện biểu tượng 'Giữ trật tự'.", placeholder: "VD: Đo 67.4 dB, Telegram báo sau 3p" },
+      { id: "TC10", name: "Đo độ trễ & độ chính xác", action: "Lặp 100 lần ngồi xuống / đứng dậy, ghi log timestamp thực tế vs Web/LED.", expected: "Độ chính xác ≥ 95%; độ trễ hiển thị trung vị ≤ 2 s (sau ổn định 10 s).", placeholder: "VD: 97/100 (97%), trễ trung vị 1.4s" }
+    ];
+
+    const REPORT_SECTIONS = [
+      { key: "rep_ch1", text: "Chương 1 & 2 (Mở rộng từ Đề cương): Bài toán thực trạng Thư viện Tạ Quang Bửu, bảng yêu cầu chức năng F01–F15 & phi chức năng Bảng 2.2." },
+      { key: "rep_ch3", text: "Chương 3 — Thiết kế & Thi công Phần cứng: Cập nhật đúng kit ESP32-S3 DevKitC-1, bảng phân chân an toàn PSRAM/ADC1, sơ đồ nối dây + ảnh chụp thực tế sa bàn bàn học 2 chỗ và cổng RFID." },
+      { key: "rep_ch4", text: "Chương 4 — Thiết kế Firmware & Hệ thống Phần mềm: Lưu đồ thuật toán hợp nhất Radar + FSR (Bảng 4.1, lọc trung vị 5 mẫu, chống dội 10 s), cây MQTT Topic + QoS/LWT, ERD CSDL 10 bảng, sơ đồ tuần tự đặt chỗ & check-in." },
+      { key: "rep_ch5", text: "Chương 5 — Kết quả Thực nghiệm & Kiểm thử: Dán bảng kết quả TC01–TC10 (xuất từ nút Copy phía trên), biểu đồ phân bố độ trễ 100 mẫu TC10, ảnh chụp màn hình Web App, Dashboard Thủ thư, MQTT Explorer và tin nhắn Telegram Bot." },
+      { key: "rep_ch6", text: "Chương 6 — Đánh giá & Hướng phát triển: So sánh số liệu đo thực tế với chỉ tiêu Bảng 2.2, phân tích sai số cảm biến / điểm hạn chế và hướng mở rộng (500 chỗ, SSO trường, khóa cửa từ)." },
+      { key: "rep_media", text: "Gói bàn giao & Dự phòng demo: Link GitHub sạch (firmware + backend + frontend + docker-compose), slide thuyết trình ≤ 15 trang và 01 video quay sẵn toàn bộ luồng demo phòng lỗi Wi-Fi." }
+    ];
+
     /* =========================================================================
        STATE & PERSISTENCE
        ========================================================================= */
     const STORAGE_KEY = "btl_iot_nhom3_assembly_v2";
-    let appState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"checks":{},"activeStep":0}');
+    let appState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"checks":{},"activeStep":0,"activeDeployPhase":0,"tcStatus":{},"tcNotes":{}}');
+    if (!appState.checks) appState.checks = {};
+    if (!appState.tcStatus) appState.tcStatus = {};
+    if (!appState.tcNotes) appState.tcNotes = {};
+    if (typeof appState.activeDeployPhase !== "number") appState.activeDeployPhase = 0;
+
     let currentNode = "node1";
     let diagramMode = "schematic";
     let currentFilter = "all";
@@ -1567,20 +2098,27 @@ void loop() {
       renderStepContent();
       renderMetroRail();
       renderBomTable();
+      renderDeployTab();
+      renderReportChecklist();
     }
 
     function resetAllProgress() {
-      if (!confirm("Xóa toàn bộ dấu tick tiến độ lắp ráp và kiểm kê vật tư?")) return;
+      if (!confirm("Xóa toàn bộ dấu tick tiến độ lắp ráp, triển khai, kiểm kê và kết quả TC01–TC10?")) return;
       appState.checks = {};
+      appState.tcStatus = {};
+      appState.tcNotes = {};
       saveState();
       renderStepContent();
       renderMetroRail();
       renderBomTable();
+      renderDeployTab();
+      renderReportTab();
     }
 
     function updateGlobalProgress() {
-      let total = BOM_ITEMS.length;
+      let total = BOM_ITEMS.length + REPORT_SECTIONS.length;
       STEPS.forEach(s => total += s.items.length);
+      DEPLOY_PHASES.forEach(p => total += p.items.length);
       let done = 0;
       Object.values(appState.checks).forEach(v => { if (v) done++; });
       const pct = total ? Math.round((done / total) * 100) : 0;
@@ -2704,12 +3242,206 @@ void loop() {
       });
     }
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* =========================================================================
+       TAB 7: DEPLOY E2E ROADMAP
+       ========================================================================= */
+    function selectDeployPhase(idx) {
+      appState.activeDeployPhase = idx;
+      saveState();
+      renderDeployTab();
+    }
+
+    function renderDeployTab() {
+      let totalAll = 0, doneAll = 0;
+      const railHtml = DEPLOY_PHASES.map((p, idx) => {
+        let pDone = 0;
+        p.items.forEach((_, j) => {
+          totalAll++;
+          if (appState.checks[`dep_${p.id}_${j}`]) { pDone++; doneAll++; }
+        });
+        const isDone = pDone === p.items.length;
+        const isActive = idx === appState.activeDeployPhase;
+        return `
+          <button class="phase-chip ${isActive ? 'active' : ''} ${isDone ? 'done' : ''}" onclick="selectDeployPhase(${idx})">
+            <small>${p.tag} · ${pDone}/${p.items.length}</small>
+            <b>${isDone ? '✓ ' : ''}${p.short}</b>
+          </button>`;
+      }).join("");
+
+      document.getElementById("deployPhaseRail").innerHTML = railHtml;
+      document.getElementById("deployProgressTag").textContent = `${doneAll} / ${totalAll} MỤC HOÀN TẤT`;
+
+      const idx = appState.activeDeployPhase;
+      const phase = DEPLOY_PHASES[idx];
+      const checklistHtml = phase.items.map((txt, j) => {
+        const key = `dep_${phase.id}_${j}`;
+        const checked = !!appState.checks[key];
+        return `
+          <label class="checklist-item ${checked ? 'done' : ''}">
+            <input type="checkbox" class="chk" ${checked ? 'checked' : ''} onchange="toggleCheck('${key}')" />
+            <div style="font-size:13.5px; font-weight:${checked ? '400' : '500'}; ${checked ? 'text-decoration:line-through;opacity:0.65;' : ''}">${escapeHtml(txt)}</div>
+          </label>`;
+      }).join("");
+
+      document.getElementById("deployPhaseBody").innerHTML = `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:10px;">
+            <div>
+              <div class="card-kicker">${phase.tag}</div>
+              <h3 style="font-family:var(--serif); font-size:23px; font-weight:400;">${phase.title}</h3>
+              <p style="font-size:13px; color:var(--muted); margin-top:4px;">${phase.subtitle}</p>
+            </div>
+          </div>
+          <div class="note-box warn" style="margin:12px 0;">
+            <b class="title">💡 ${phase.tipTitle}</b>
+            ${escapeHtml(phase.tip)}
+          </div>
+          <div class="checklist">${checklistHtml}</div>
+          <div style="display:flex; justify-content:space-between; margin-top:16px; gap:10px;">
+            <button class="btn" ${idx === 0 ? 'disabled' : `onclick="selectDeployPhase(${idx - 1})"`}>← Chặng trước</button>
+            <button class="btn btn-accent" ${idx === DEPLOY_PHASES.length - 1 ? 'disabled' : `onclick="selectDeployPhase(${idx + 1})"`}>Chặng tiếp →</button>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+            <div>
+              <div class="card-kicker">Mẫu cấu hình &amp; lệnh thực thi</div>
+              <h3 style="font-family:var(--serif); font-size:21px; font-weight:400;">${escapeHtml(phase.codeTitle)}</h3>
+            </div>
+            <button class="btn btn-accent" onclick="copyCode('deployPhaseCode', this)">📋 Copy</button>
+          </div>
+          <pre class="ink-code"><code id="deployPhaseCode">${escapeHtml(phase.code)}</code></pre>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       TAB 8: ACCEPTANCE TESTING (TC01-TC10) & FINAL REPORT
+       ========================================================================= */
+    function setTcStatus(tcId, status) {
+      appState.tcStatus[tcId] = status;
+      saveState();
+      renderTcTable();
+    }
+
+    function setTcNote(tcId, val) {
+      appState.tcNotes[tcId] = val;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    }
+
+    function renderTcTable() {
+      let pass = 0, fail = 0, pending = 0;
+      const rows = TEST_CASES.map(tc => {
+        const st = appState.tcStatus[tc.id] || "pending";
+        if (st === "pass") pass++;
+        else if (st === "fail") fail++;
+        else pending++;
+        const note = appState.tcNotes[tc.id] || "";
+        return `
+          <tr>
+            <td><span class="tag ${st === 'pass' ? 'tag-ok' : st === 'fail' ? 'tag-5v' : 'tag-ink'}">${tc.id}</span></td>
+            <td><strong>${escapeHtml(tc.name)}</strong></td>
+            <td style="font-size:12.5px; color:var(--ink2);">${escapeHtml(tc.action)}</td>
+            <td style="font-size:12.5px; color:var(--ink2);">${escapeHtml(tc.expected)}</td>
+            <td>
+              <input class="tc-input" type="text" placeholder="${escapeHtml(tc.placeholder)}" value="${escapeHtml(note)}" oninput="setTcNote('${tc.id}', this.value)" />
+            </td>
+            <td>
+              <div class="tc-pill-group">
+                <button class="tc-pill ${st === 'pending' ? 'active-pending' : ''}" onclick="setTcStatus('${tc.id}','pending')" title="Chưa test">—</button>
+                <button class="tc-pill ${st === 'pass' ? 'active-pass' : ''}" onclick="setTcStatus('${tc.id}','pass')">PASS</button>
+                <button class="tc-pill ${st === 'fail' ? 'active-fail' : ''}" onclick="setTcStatus('${tc.id}','fail')">FAIL</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join("");
+
+      document.getElementById("tcTableBody").innerHTML = rows;
+      document.getElementById("tcSummaryTag").textContent = `PASS: ${pass} · FAIL: ${fail} · CHƯA TEST: ${pending}`;
+
+      const stamp = document.getElementById("qaVerdictStamp");
+      if (pass === TEST_CASES.length) {
+        stamp.textContent = "ĐẠT 10/10 · SẴN SÀNG BẢO VỆ";
+        stamp.style.color = "var(--real)";
+      } else if (fail > 0) {
+        stamp.textContent = `CẦN SỬA ${fail} TC LỖI`;
+        stamp.style.color = "var(--accent)";
+      } else {
+        stamp.textContent = `ĐANG TEST ${pass}/10`;
+        stamp.style.color = "var(--amber)";
+      }
+    }
+
+    function renderReportChecklist() {
+      const box = document.getElementById("reportChecklistBox");
+      if (!box) return;
+      box.innerHTML = REPORT_SECTIONS.map(sec => {
+        const checked = !!appState.checks[sec.key];
+        return `
+          <label class="checklist-item ${checked ? 'done' : ''}">
+            <input type="checkbox" class="chk" ${checked ? 'checked' : ''} onchange="toggleCheck('${sec.key}')" />
+            <div style="font-size:13.5px; font-weight:${checked ? '400' : '500'}; ${checked ? 'text-decoration:line-through;opacity:0.65;' : ''}">${escapeHtml(sec.text)}</div>
+          </label>`;
+      }).join("");
+    }
+
+    function updateKpiCalc() {
+      const acc = parseFloat(document.getElementById("kpiCorrect").value) || 0;
+      const fa  = parseFloat(document.getElementById("kpiFalseAway").value) || 0;
+      const lat = parseFloat(document.getElementById("kpiLatency").value) || 0;
+      const up  = parseFloat(document.getElementById("kpiUptime").value) || 0;
+
+      const setSt = (id, ok, txt) => {
+        const el = document.getElementById(id);
+        el.textContent = (ok ? "✓ ĐẠT: " : "✕ CHƯA ĐẠT: ") + txt;
+        el.style.color = ok ? "var(--real)" : "var(--accent)";
+      };
+      setSt("kpiCorrectStatus", acc >= 95, `${acc}% (chỉ tiêu ≥ 95%)`);
+      setSt("kpiFalseAwayStatus", fa <= 2, `${fa}% (chỉ tiêu ≤ 2%)`);
+      setSt("kpiLatencyStatus", lat <= 2, `${lat}s (trung vị ≤ 2s, max ≤ 5s)`);
+      setSt("kpiUptimeStatus", up >= 99, `${up}% (chỉ tiêu ≥ 99%)`);
+    }
+
+    function copyTcMarkdown(btn) {
+      const lines = [
+        "| Mã | Kịch bản | Kết quả đo thực tế | Trạng thái |",
+        "|---|---|---|---|"
+      ];
+      TEST_CASES.forEach(tc => {
+        const st = appState.tcStatus[tc.id] || "pending";
+        const label = st === "pass" ? "ĐẠT (PASS)" : st === "fail" ? "CHƯA ĐẠT (FAIL)" : "Chưa đo";
+        const note = (appState.tcNotes[tc.id] || "—").replace(/\|/g, "/");
+        lines.push(`| ${tc.id} | ${tc.name} | ${note} | ${label} |`);
+      });
+      navigator.clipboard.writeText(lines.join("\n")).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "✓ Đã Copy bảng Markdown";
+        setTimeout(() => btn.textContent = old, 1800);
+      });
+    }
+
+    function renderReportTab() {
+      renderTcTable();
+      renderReportChecklist();
+      updateKpiCalc();
+    }
+
     // INIT & HASH SUPPORT
     renderWiringTab();
     renderMetroRail();
     renderStepContent();
     renderBomTable();
     updateSim();
+    renderDeployTab();
+    renderReportTab();
     updateGlobalProgress();
 
     (function applyHashRoute() {
@@ -2730,7 +3462,7 @@ void loop() {
         selectNode("node2");
         return;
       }
-      const tabMap = { wiring: 0, steps: 1, mechanical: 2, simulator: 3, bom: 4, code: 5 };
+      const tabMap = { wiring: 0, steps: 1, mechanical: 2, simulator: 3, bom: 4, code: 5, deploy: 6, report: 7 };
       if (h in tabMap) {
         const btns = document.querySelectorAll(".nav-tab");
         if (btns[tabMap[h]]) switchTab(h, btns[tabMap[h]]);

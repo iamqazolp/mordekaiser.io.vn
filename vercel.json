@@ -33,6 +33,14 @@
       "destination": "/Assignment 08 - Backend/frontend/index.html"
     },
     {
+      "source": "/kttt",
+      "destination": "/kttt/index.html"
+    },
+    {
+      "source": "/kttt/",
+      "destination": "/kttt/index.html"
+    },
+    {
       "source": "/api/v1/(.*)",
       "destination": "/api/rbac"
     }

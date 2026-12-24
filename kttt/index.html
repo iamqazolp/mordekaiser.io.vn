@@ -200,35 +200,177 @@
     /* Layout */
     .container {
       max-width: 1240px;
-      margin: 16px auto 48px;
-      padding: 0 16px;
+      margin: 12px auto 48px;
+      padding: 0 14px;
       display: grid;
-      grid-template-columns: 300px 1fr;
-      gap: 18px;
+      grid-template-columns: 288px 1fr;
+      gap: 14px;
       align-items: start;
     }
-    @media (max-width: 920px) {
+
+    /* Compact Mobile/Tablet Quick Toolbar (hidden on desktop) */
+    .mobile-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 8px;
+      box-shadow: var(--shadow);
+    }
+    .mobile-bar-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .mobile-bar button {
+      padding: 5px 9px;
+      font-size: 12.5px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+    .mobile-bar button.drawer-open {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    @media (max-width: 1024px) {
+      .header-inner {
+        padding: 7px 12px;
+        gap: 6px;
+      }
+      .brand-title {
+        font-size: 14.5px;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .pill-stat {
+        font-size: 12px;
+        padding: 3px 8px;
+        gap: 4px;
+      }
+      #themeBtn {
+        padding: 4px 8px;
+        font-size: 12px;
+      }
       .container {
+        max-width: 860px;
         grid-template-columns: 1fr;
+        margin: 8px auto 74px;
+        padding: 0 10px;
+        gap: 8px;
+      }
+      .mobile-bar {
+        display: flex;
       }
       .sidebar {
         position: static !important;
+        gap: 8px;
+      }
+      .sidebar .panel {
+        display: none;
+        padding: 11px 12px;
+      }
+      .sidebar .panel.is-open {
+        display: block;
+      }
+      .main-col {
+        gap: 8px;
+      }
+      .q-card {
+        padding: 13px 14px;
+      }
+      .q-meta {
+        gap: 5px;
+        margin-bottom: 8px;
+        padding-bottom: 7px;
+      }
+      .q-num {
+        font-size: 12.5px;
+        padding: 2px 7px;
+      }
+      .badge {
+        font-size: 11px;
+        padding: 2px 6px;
+      }
+      .flag-btn {
+        font-size: 11.5px;
+        padding: 3px 7px;
+      }
+      .q-book-banner,
+      .q-sources-extra {
+        font-size: 11.5px;
+        padding: 5px 8px;
+        margin: -2px 0 8px;
+      }
+      .q-stem {
+        font-size: 15px;
+        margin-bottom: 10px;
+        line-height: 1.45;
+      }
+      .q-svg-wrap {
+        margin: 6px 0 10px;
+        padding: 6px;
+      }
+      .options-list {
+        gap: 7px;
+      }
+      .opt-btn {
+        padding: 9px 11px;
+        gap: 9px;
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      .opt-key {
+        flex: 0 0 24px;
+        height: 24px;
+        font-size: 12px;
+      }
+      .exp-box {
+        margin-top: 10px;
+        padding: 10px 11px;
+        font-size: 13px;
+      }
+      .pager {
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        z-index: 35;
+        padding: 8px 12px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+      }
+      [data-theme="dark"] .pager {
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+      }
+      .pager-hint {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--text);
       }
     }
 
     /* Sidebar */
     .sidebar {
       position: sticky;
-      top: 72px;
+      top: 66px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 12px;
       box-shadow: var(--shadow);
     }
     .panel-title {
@@ -785,8 +927,20 @@
   </header>
 
   <div class="container">
+    <div class="mobile-bar" id="mobileBar">
+      <div class="mobile-bar-group">
+        <button id="mTermAll" class="active">Tất cả</button>
+        <button id="mTermGK">GK</button>
+        <button id="mTermCK">CK</button>
+      </div>
+      <div class="mobile-bar-group">
+        <button id="mToggleFilter" aria-expanded="false">⚙ Bộ lọc</button>
+        <button id="mToggleGrid" aria-expanded="false">🔢 Câu</button>
+      </div>
+    </div>
+
     <aside class="sidebar">
-      <div class="panel">
+      <div class="panel" id="filterPanel">
         <div class="panel-title">Phạm vi đề thi</div>
         <div class="control-group">
           <div class="seg-row-3">
@@ -856,7 +1010,7 @@
         </div>
       </div>
 
-      <div class="panel">
+      <div class="panel" id="gridPanel">
         <div class="panel-title">
           <span>Danh sách câu</span>
           <span id="gridCount" style="font-weight:600;">0 câu</span>
@@ -1178,6 +1332,15 @@
       bGK.className = state.termFilter === "gk" ? "active-gk" : "";
       bCK.className = state.termFilter === "ck" ? "active-ck" : "";
 
+      const mbAll = document.getElementById("mTermAll");
+      const mbGK = document.getElementById("mTermGK");
+      const mbCK = document.getElementById("mTermCK");
+      if (mbAll) {
+        mbAll.className = state.termFilter === "all" ? "active" : "";
+        mbGK.className = state.termFilter === "gk" ? "active-gk" : "";
+        mbCK.className = state.termFilter === "ck" ? "active-ck" : "";
+      }
+
       document.getElementById("modePractice").classList.toggle("active", state.mode === "practice");
       document.getElementById("modeExam").classList.toggle("active", state.mode === "exam");
       document.getElementById("viewSingle").classList.toggle("active", state.view === "single");
@@ -1272,6 +1435,12 @@
         const covMark = q.book_coverage === "missing" ? "⚠ Thiếu" : (q.book_coverage === "partial" ? "◐ 1 phần" : "✔ Có");
         btn.title = `[Ch.${q.chapter} · ${covMark}] [${termTagText(q.term)}] ${q.source_label} · tr.${q.page} ${q.code || ""}`;
         btn.onclick = () => {
+          const gp = document.getElementById("gridPanel");
+          const mg = document.getElementById("mToggleGrid");
+          if (window.innerWidth <= 1024 && gp) {
+            gp.classList.remove("is-open");
+            if (mg) { mg.classList.remove("drawer-open"); mg.setAttribute("aria-expanded", "false"); }
+          }
           if (state.view === "single") {
             state.currentIdx = idx;
             saveState();
@@ -1513,8 +1682,9 @@
         pager.style.display = "flex";
         document.getElementById("prevBtn").disabled = state.currentIdx === 0;
         document.getElementById("nextBtn").disabled = state.currentIdx === list.length - 1;
-        document.getElementById("pagerInfo").textContent =
-          `Câu ${state.currentIdx + 1} / ${list.length} · Phím tắt: ← / → chuyển câu, 1–4 chọn đáp án`;
+        document.getElementById("pagerInfo").textContent = window.innerWidth <= 1024
+          ? `Câu ${state.currentIdx + 1} / ${list.length}`
+          : `Câu ${state.currentIdx + 1} / ${list.length} · Phím tắt: ← / → chuyển câu, 1–4 chọn đáp án`;
       } else {
         pager.style.display = "none";
         const frag = document.createDocumentFragment();
@@ -1546,6 +1716,29 @@
     document.getElementById("termAll").onclick = () => setTermFilter("all");
     document.getElementById("termGK").onclick = () => setTermFilter("gk");
     document.getElementById("termCK").onclick = () => setTermFilter("ck");
+    document.getElementById("mTermAll").onclick = () => setTermFilter("all");
+    document.getElementById("mTermGK").onclick = () => setTermFilter("gk");
+    document.getElementById("mTermCK").onclick = () => setTermFilter("ck");
+
+    function toggleDrawer(panelId, btnId, otherPanelId, otherBtnId) {
+      const p = document.getElementById(panelId);
+      const b = document.getElementById(btnId);
+      const op = document.getElementById(otherPanelId);
+      const ob = document.getElementById(otherBtnId);
+      const opening = !p.classList.contains("is-open");
+      p.classList.toggle("is-open", opening);
+      b.classList.toggle("drawer-open", opening);
+      b.setAttribute("aria-expanded", String(opening));
+      if (opening && op) {
+        op.classList.remove("is-open");
+        ob.classList.remove("drawer-open");
+        ob.setAttribute("aria-expanded", "false");
+      }
+    }
+    document.getElementById("mToggleFilter").onclick = () =>
+      toggleDrawer("filterPanel", "mToggleFilter", "gridPanel", "mToggleGrid");
+    document.getElementById("mToggleGrid").onclick = () =>
+      toggleDrawer("gridPanel", "mToggleGrid", "filterPanel", "mToggleFilter");
 
     document.getElementById("modePractice").onclick = () => {
       state.mode = "practice";
